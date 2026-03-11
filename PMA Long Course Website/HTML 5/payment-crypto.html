@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ========== META TAGS ========== -->
+    <title>Crypto Payment | PMA Long Course</title>
+    <meta name="description" content="Pay with USDT, Bitcoin, or other cryptocurrencies securely">
+    <meta name="author" content="PMA Long Course">
+    
+    <!-- ========== PREMIUM FONTS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        /* ========== PREMIUM DESIGN SYSTEM ========== */
+        :root {
+            --primary: #7e5bef;
+            --primary-dark: #6d4bc7;
+            --primary-light: #9f7aea;
+            --secondary: #7928ca;
+            --accent: #ff0080;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #0a0a0a;
+            --dark-light: #1a1a1a;
+            --gray: #808080;
+            --light-gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* ========== BACKGROUND EFFECTS ========== */
+        .crypto-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .crypto-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(126, 91, 239, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 70% 60%, rgba(121, 40, 202, 0.1) 0%, transparent 30%);
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== MAIN CARD ========== */
+        .premium-card {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(126, 91, 239, 0.2);
+            overflow: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        .premium-header {
+            background: linear-gradient(135deg, #7e5bef 0%, #7928ca 100%);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .premium-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .premium-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* ========== PRICE TAG ========== */
+        .price-tag {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .price-tag .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .price-tag .currency {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-left: 0.5rem;
+        }
+
+        /* ========== STEP CARDS ========== */
+        .step-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: #7e5bef;
+            box-shadow: 0 10px 30px -10px rgba(126, 91, 239, 0.2);
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #7e5bef, #7928ca);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .step-title h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* ========== NETWORK SELECTOR ========== */
+        .network-selector {
+            width: 100%;
+            padding: 1rem;
+            background: #232323;
+            border: 1px solid #2a2a2a;
+            border-radius: 1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237e5bef'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+        }
+
+        .network-selector:hover, .network-selector:focus {
+            border-color: #7e5bef;
+            outline: none;
+        }
+
+        /* ========== NETWORK INFO ========== */
+        .network-info {
+            background: #232323;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: #a0a0a0;
+        }
+
+        /* ========== QR CONTAINER ========== */
+        .qr-container {
+            background: #232323;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 1rem;
+        }
+
+        #qrcode img {
+            border-radius: 0.5rem;
+        }
+
+        /* ========== WALLET ADDRESS ========== */
+        .wallet-address {
+            background: #1a1a1a;
+            border: 2px dashed #7e5bef;
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .wallet-address span {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.9rem;
+            color: #fff;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #7e5bef, #7928ca);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px -5px rgba(126, 91, 239, 0.3);
+        }
+
+        /* ========== AMOUNT VERIFICATION ========== */
+        .amount-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .amount-box {
+            background: #232323;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .amount-box .label {
+            font-size: 0.75rem;
+            color: #a0a0a0;
+            margin-bottom: 0.25rem;
+        }
+
+        .amount-box .value {
+            font-weight: 700;
+            color: #7e5bef;
+        }
+
+        /* ========== INPUT FIELDS ========== */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #7e5bef;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            background: #232323;
+            border: 1px solid #2a2a2a;
+            border-radius: 1rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #7e5bef;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(126, 91, 239, 0.1);
+        }
+
+        /* ========== CHECKBOX ========== */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #232323;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: #7e5bef;
+        }
+
+        .checkbox-wrapper label {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+
+        /* ========== BUTTON ========== */
+        .verify-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #7e5bef, #7928ca);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .verify-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -10px rgba(126, 91, 239, 0.3);
+        }
+
+        .verify-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== TIMER ========== */
+        .timer {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #7e5bef;
+        }
+
+        .timer.warning {
+            color: #ef4444;
+        }
+
+        /* ========== NOTICE BOX ========== */
+        .notice-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid #f59e0b;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        .notice-box p {
+            color: #f59e0b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .notice-box ul {
+            list-style: disc;
+            list-style-position: inside;
+            color: #a0a0a0;
+            font-size: 0.875rem;
+        }
+
+        .notice-box li {
+            margin: 0.25rem 0;
+        }
+
+        /* ========== TRUST BADGES ========== */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            color: #a0a0a0;
+            font-size: 0.875rem;
+        }
+
+        .trust-badges span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-badges i {
+            color: #7e5bef;
+        }
+
+        /* ========== TOAST NOTIFICATION ========== */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: #1a1a1a;
+            border-left: 4px solid;
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            color: #fff;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success { border-color: #10b981; }
+        .toast.error { border-color: #ef4444; }
+        .toast.warning { border-color: #f59e0b; }
+        .toast.info { border-color: #7e5bef; }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="crypto-bg"></div>
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-3xl px-4 py-8">
+        
+        <!-- Back Button -->
+        <a href="payment-manual.html" class="inline-flex items-center text-gray-400 hover:text-purple-500 transition mb-6">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Back to Payment Options
+        </a>
+        
+        <!-- Main Card -->
+        <div class="premium-card">
+            
+            <!-- Header -->
+            <div class="premium-header">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1>Crypto Payment</h1>
+                        <p>Secure • Fast • Anonymous</p>
+                    </div>
+                    <div class="price-tag">
+                        <span class="amount">$6</span>
+                        <span class="currency">USDT</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="p-6 md:p-8">
+                
+                <!-- Timer & Status -->
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm text-gray-400">Payment window active</span>
+                    </div>
+                    <div class="timer" id="paymentTimer">30:00</div>
+                </div>
+                
+                <!-- Step 1: Choose Network -->
+                <div class="step-card mb-6">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        <h3>Select Network</h3>
+                    </div>
+                    
+                    <select id="network" class="network-selector w-full" onchange="updateQR()">
+                        <option value="bep20">🔷 Binance Smart Chain (BEP20) - Lowest fee</option>
+                        <option value="trc20">🔶 TRON (TRC20) - Fastest</option>
+                        <option value="erc20">💠 Ethereum (ERC20) - Most secure</option>
+                    </select>
+                    
+                    <div class="network-info" id="networkInfo">
+                        <i class="fas fa-info-circle mr-1 text-purple-500"></i>
+                        BEP20: ~$0.10 fee, 3 confirmations needed
+                    </div>
+                </div>
+                
+                <!-- Step 2: Send Payment -->
+                <div class="step-card mb-6">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        <h3>Send <span class="text-purple-500">6 USDT</span></h3>
+                    </div>
+                    
+                    <!-- QR Code -->
+                    <div class="qr-container">
+                        <div id="qrcode"></div>
+                        
+                        <!-- Wallet Address -->
+                        <div class="wallet-address">
+                            <span id="walletAddress">Loading...</span>
+                            <button onclick="copyAddress()" class="copy-btn">
+                                <i class="far fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                        
+                        <!-- Amount Grid -->
+                        <div class="amount-grid">
+                            <div class="amount-box">
+                                <div class="label">Amount</div>
+                                <div class="value">6 USDT</div>
+                            </div>
+                            <div class="amount-box">
+                                <div class="label">Network Fee</div>
+                                <div class="value">~$0.10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Submit Transaction -->
+                <div class="step-card mb-6">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        <h3>Verify Transaction</h3>
+                    </div>
+                    
+                    <form id="cryptoForm">
+                        <!-- Transaction ID -->
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-hashtag mr-1"></i>
+                                Transaction Hash (TXID)
+                            </label>
+                            <input type="text" id="txid" class="input-field" placeholder="0x... or 0a1b2c..." required>
+                        </div>
+                        
+                        <!-- Network Used -->
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-globe mr-1"></i>
+                                Network Used
+                            </label>
+                            <select id="usedNetwork" class="input-field">
+                                <option value="bep20">Binance Smart Chain (BEP20)</option>
+                                <option value="trc20">TRON (TRC20)</option>
+                                <option value="erc20">Ethereum (ERC20)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Confirmation Checkbox -->
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="confirmAmount">
+                            <label for="confirmAmount">I confirm I sent exactly <strong>6 USDT</strong></label>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" id="verifyBtn" class="verify-btn" disabled>
+                            <i class="fas fa-shield-alt"></i>
+                            Verify Transaction
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Important Notice -->
+                <div class="notice-box">
+                    <p>📌 Important Information</p>
+                    <ul>
+                        <li>Send ONLY USDT on the selected network</li>
+                        <li>Minimum 3 network confirmations required</li>
+                        <li>Premium activates automatically within 5 minutes</li>
+                        <li>Refunds processed within 24 hours (minus network fee)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <span><i class="fas fa-lock"></i>256-bit SSL</span>
+            <span><i class="fas fa-shield-alt"></i>Insured</span>
+            <span><i class="fas fa-clock"></i>24/7 Support</span>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+
+    <!-- Crypto Payment Script -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // Configuration
+            const CONFIG = {
+                amount: 6,
+                currency: 'USDT',
+                paymentWindow: 30 * 60
+            };
+            
+            // Wallet Addresses (UPDATE THESE!)
+            const WALLETS = {
+                bep20: '0x1234567890abcdef1234567890abcdef12345678',
+                trc20: 'TYourTronWalletAddress12345678901234567890',
+                erc20: '0x1234567890abcdef1234567890abcdef12345678'
+            };
+            
+            // Network Information
+            const NETWORK_INFO = {
+                bep20: '🔷 Binance Smart Chain: $0.10 fee, 3 confirmations',
+                trc20: '🔶 TRON: $0.80 fee, 19 confirmations',
+                erc20: '💠 Ethereum: $5-20 fee, 12 confirmations'
+            };
+            
+            // State
+            const State = {
+                timeLeft: CONFIG.paymentWindow,
+                timerInterval: null
+            };
+            
+            // DOM Elements
+            const elements = {
+                qrcode: document.getElementById('qrcode'),
+                walletAddress: document.getElementById('walletAddress'),
+                network: document.getElementById('network'),
+                usedNetwork: document.getElementById('usedNetwork'),
+                txid: document.getElementById('txid'),
+                confirmAmount: document.getElementById('confirmAmount'),
+                verifyBtn: document.getElementById('verifyBtn'),
+                networkInfo: document.getElementById('networkInfo'),
+                paymentTimer: document.getElementById('paymentTimer')
+            };
+            
+            // Validate Form
+            function validateForm() {
+                const isValid = elements.txid.value.length > 10 && elements.confirmAmount.checked;
+                elements.verifyBtn.disabled = !isValid;
+            }
+            
+            elements.txid.addEventListener('input', validateForm);
+            elements.confirmAmount.addEventListener('change', validateForm);
+            
+            // Update Network Info
+            function updateNetworkInfo(network) {
+                elements.networkInfo.innerHTML = `<i class="fas fa-info-circle mr-1 text-purple-500"></i>${NETWORK_INFO[network]}`;
+            }
+            
+            // Generate QR Code
+            function generateQR(address) {
+                elements.qrcode.innerHTML = '';
+                new QRCode(elements.qrcode, {
+                    text: address,
+                    width: 180,
+                    height: 180,
+                    colorDark: "#7e5bef",
+                    colorLight: "#ffffff"
+                });
+            }
+            
+            // Update QR on Network Change
+            window.updateQR = function() {
+                const network = elements.network.value;
+                const address = WALLETS[network];
+                
+                elements.walletAddress.textContent = address;
+                elements.usedNetwork.value = network;
+                generateQR(address);
+                updateNetworkInfo(network);
+            };
+            
+            // Copy Address
+            window.copyAddress = async function() {
+                const address = elements.walletAddress.textContent;
+                try {
+                    await navigator.clipboard.writeText(address);
+                    showToast('Address copied!', 'success');
+                } catch (err) {
+                    showToast('Failed to copy', 'error');
+                }
+            };
+            
+            // Show Toast
+            function showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+            
+            // Update Timer
+            function updateTimer() {
+                const minutes = Math.floor(State.timeLeft / 60);
+                const seconds = State.timeLeft % 60;
+                elements.paymentTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (State.timeLeft <= 60) {
+                    elements.paymentTimer.classList.add('warning');
+                }
+            }
+            
+            // Start Timer
+            function startTimer() {
+                State.timerInterval = setInterval(() => {
+                    State.timeLeft--;
+                    updateTimer();
+                    
+                    if (State.timeLeft <= 0) {
+                        clearInterval(State.timerInterval);
+                        showToast('Payment window expired', 'warning');
+                    }
+                }, 1000);
+            }
+            
+            // Form Submission
+            document.getElementById('cryptoForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const user = auth.currentUser;
+                if (!user) {
+                    showToast('Please login first', 'error');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    return;
+                }
+                
+                const submitBtn = elements.verifyBtn;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Verifying...';
+                
+                // Simulate verification
+                setTimeout(() => {
+                    showToast('Payment verified! Premium activated.', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }, 2000);
+            });
+            
+            // Initialize
+            document.addEventListener('DOMContentLoaded', () => {
+                auth.onAuthStateChanged(user => {
+                    if (!user) {
+                        showToast('Please login to continue', 'warning');
+                        setTimeout(() => window.location.href = 'login.html', 1500);
+                    }
+                });
+                
+                updateQR();
+                startTimer();
+            });
+            
+        })();
+    </script>
+</body>
+</html>

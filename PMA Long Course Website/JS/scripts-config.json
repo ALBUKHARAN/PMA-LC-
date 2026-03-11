@@ -1,0 +1,40 @@
+{
+  "name": "pma-long-course",
+  "version": "1.0.0",
+  "description": "PMA Long Course - Common Scripts Configuration",
+  "scripts": {
+    "firebase-config": {
+      "path": "firebase-config.js",
+      "required": true,
+      "description": "Firebase Configuration",
+      "dependencies": []
+    },
+    "auth": {
+      "path": "auth.js",
+      "required": true,
+      "description": "Authentication Module",
+      "dependencies": ["firebase-config.js"]
+    },
+    "gamification": {
+      "path": "gamification.js",
+      "required": false,
+      "description": "Gamification Features",
+      "dependencies": ["firebase-config.js", "auth.js"]
+    },
+    "subscription-manager": {
+      "path": "subscription-manager.js",
+      "required": false,
+      "description": "Subscription Management",
+      "dependencies": ["firebase-config.js", "auth.js"]
+    },
+    "app": {
+      "path": "app.js",
+      "required": true,
+      "description": "Main Application Logic",
+      "dependencies": ["firebase-config.js", "auth.js"]
+    }
+  },
+  "loadingStrategy": "sequential",
+  "timeout": 10000,
+  "debug": true
+}

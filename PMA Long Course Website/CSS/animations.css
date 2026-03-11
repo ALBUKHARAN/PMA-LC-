@@ -1,0 +1,617 @@
+/* ===================================================
+   PMA LONG COURSE - ENTERPRISE ANIMATION SUITE
+   Version: 3.0.0
+   Author: PMA Long Course Team
+   Theme: Dark Dynasty (Black • Gold • Royal Blue • Emerald)
+   =================================================== */
+
+/* ========== DESIGN SYSTEM VARIABLES ========== */
+:root {
+    /* Premium Color Palette - No White */
+    --black-deep: #0A0A0A;
+    --black-rich: #121212;
+    --black-charcoal: #1E1E1E;
+    --black-ebony: #2A2A2A;
+    
+    --gold-royal: #FFD700;
+    --gold-antique: #DAA520;
+    --gold-champagne: #F7E7A9;
+    --gold-old: #CFB53B;
+    --gold-shimmer: rgba(255, 215, 0, 0.3);
+    
+    --blue-imperial: #4169E1;
+    --blue-cobalt: #0047AB;
+    --blue-sapphire: #0F52BA;
+    --blue-navy: #000080;
+    --blue-royal: #002366;
+    --blue-glow: rgba(65, 105, 225, 0.4);
+    
+    --green-emerald: #50C878;
+    --green-forest: #228B22;
+    --green-hunter: #355E3B;
+    --green-olive: #556B2F;
+    --green-jade: #00A86B;
+    --green-glow: rgba(46, 139, 86, 0.4);
+    
+    --gold-gradient: linear-gradient(145deg, #FFD700, #DAA520, #B8860B);
+    --blue-gradient: linear-gradient(145deg, #4169E1, #1E90FF, #000080);
+    --green-gradient: linear-gradient(145deg, #2E8B57, #228B22, #006400);
+    
+    --shadow-gold: 0 10px 30px -5px rgba(255, 215, 0, 0.3);
+    --shadow-blue: 0 10px 30px -5px rgba(65, 105, 225, 0.3);
+    --shadow-green: 0 10px 30px -5px rgba(46, 139, 86, 0.3);
+    --shadow-deep: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
+}
+
+/* ========== FLOATING ANIMATIONS SUITE ========== */
+
+/* Gold Royal Float - For Premium Elements */
+@keyframes floatGold {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        filter: drop-shadow(0 5px 15px var(--gold-shimmer));
+    }
+    25% {
+        transform: translateY(-8px) rotate(1deg);
+        filter: drop-shadow(0 15px 25px rgba(255, 215, 0, 0.5));
+    }
+    50% {
+        transform: translateY(-12px) rotate(0deg);
+        filter: drop-shadow(0 20px 30px #FFD700);
+    }
+    75% {
+        transform: translateY(-6px) rotate(-1deg);
+        filter: drop-shadow(0 15px 25px rgba(255, 215, 0, 0.5));
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+        filter: drop-shadow(0 5px 15px var(--gold-shimmer));
+    }
+}
+
+/* Imperial Blue Float - For Interactive Elements */
+@keyframes floatBlue {
+    0% {
+        transform: translateY(0) scale(1);
+        box-shadow: var(--shadow-blue);
+    }
+    33% {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px -5px #4169E1;
+    }
+    66% {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 15px 35px -5px #1E90FF;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        box-shadow: var(--shadow-blue);
+    }
+}
+
+/* Emerald Green Float - For Success Elements */
+@keyframes floatEmerald {
+    0% {
+        transform: translateY(0);
+        border-color: #2E8B57;
+    }
+    50% {
+        transform: translateY(-15px);
+        border-color: #50C878;
+        box-shadow: 0 25px 40px -10px #2E8B57;
+    }
+    100% {
+        transform: translateY(0);
+        border-color: #2E8B57;
+    }
+}
+
+/* ========== GLOW EFFECTS SUITE ========== */
+
+/* Royal Gold Glow */
+@keyframes glowGold {
+    0% {
+        box-shadow: 0 0 5px #DAA520,
+                    0 0 10px #DAA520,
+                    0 0 15px #FFD700;
+    }
+    25% {
+        box-shadow: 0 0 10px #FFD700,
+                    0 0 20px #FFD700,
+                    0 0 30px #DAA520;
+    }
+    50% {
+        box-shadow: 0 0 15px #FFD700,
+                    0 0 30px #FFD700,
+                    0 0 45px #B8860B;
+    }
+    75% {
+        box-shadow: 0 0 10px #DAA520,
+                    0 0 20px #DAA520,
+                    0 0 30px #B8860B;
+    }
+    100% {
+        box-shadow: 0 0 5px #DAA520,
+                    0 0 10px #DAA520,
+                    0 0 15px #FFD700;
+    }
+}
+
+/* Imperial Blue Glow */
+@keyframes glowBlue {
+    0% {
+        box-shadow: 0 0 5px #4169E1,
+                    0 0 15px #4169E1,
+                    0 0 25px #000080;
+        border-color: #4169E1;
+    }
+    50% {
+        box-shadow: 0 0 15px #1E90FF,
+                    0 0 30px #1E90FF,
+                    0 0 45px #0047AB;
+        border-color: #1E90FF;
+    }
+    100% {
+        box-shadow: 0 0 5px #4169E1,
+                    0 0 15px #4169E1,
+                    0 0 25px #000080;
+        border-color: #4169E1;
+    }
+}
+
+/* Emerald Green Glow */
+@keyframes glowEmerald {
+    0% {
+        box-shadow: 0 0 5px #2E8B57,
+                    0 0 15px #2E8B57,
+                    0 0 25px #006400;
+        text-shadow: 0 0 5px #50C878;
+    }
+    50% {
+        box-shadow: 0 0 15px #50C878,
+                    0 0 30px #50C878,
+                    0 0 45px #228B22;
+        text-shadow: 0 0 10px #50C878;
+    }
+    100% {
+        box-shadow: 0 0 5px #2E8B57,
+                    0 0 15px #2E8B57,
+                    0 0 25px #006400;
+        text-shadow: 0 0 5px #50C878;
+    }
+}
+
+/* ========== SLIDE ANIMATIONS SUITE ========== */
+
+/* Gold Slide Left - Premium Entrance */
+@keyframes slideLeftGold {
+    0% {
+        transform: translateX(-150px) rotate(-5deg);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    60% {
+        transform: translateX(10px) rotate(2deg);
+        opacity: 0.8;
+        filter: blur(0);
+    }
+    80% {
+        transform: translateX(-5px) rotate(-1deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+        border-right: 3px solid #FFD700;
+    }
+}
+
+/* Blue Slide Right - Interactive Entrance */
+@keyframes slideRightBlue {
+    0% {
+        transform: translateX(150px) scale(0.8);
+        opacity: 0;
+        filter: blur(5px);
+    }
+    50% {
+        transform: translateX(-10px) scale(1.02);
+        opacity: 0.9;
+        filter: blur(0);
+    }
+    75% {
+        transform: translateX(5px) scale(0.99);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+        border-left: 3px solid #4169E1;
+    }
+}
+
+/* Green Slide Up - Success Entrance */
+@keyframes slideUpEmerald {
+    0% {
+        transform: translateY(150px) rotateX(30deg);
+        opacity: 0;
+        filter: blur(8px);
+    }
+    40% {
+        transform: translateY(-20px) rotateX(-5deg);
+        opacity: 0.8;
+        filter: blur(0);
+    }
+    70% {
+        transform: translateY(5px) rotateX(2deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(0) rotateX(0);
+        opacity: 1;
+        border-top: 3px solid #2E8B57;
+    }
+}
+
+/* ========== ZOOM ANIMATIONS SUITE ========== */
+
+/* Gold Zoom - Premium Focus */
+@keyframes zoomGold {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+        filter: blur(15px);
+    }
+    50% {
+        transform: scale(1.2) rotate(10deg);
+        opacity: 0.7;
+        filter: blur(5px);
+        box-shadow: var(--shadow-gold);
+    }
+    75% {
+        transform: scale(0.95) rotate(-5deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+        filter: blur(0);
+        border: 2px solid #FFD700;
+    }
+}
+
+/* Blue Zoom - Interactive Pop */
+@keyframes zoomBlue {
+    0% {
+        transform: scale(0) rotateX(90deg);
+        opacity: 0;
+    }
+    40% {
+        transform: scale(1.3) rotateX(-20deg);
+        opacity: 0.8;
+        box-shadow: var(--shadow-blue);
+    }
+    70% {
+        transform: scale(0.95) rotateX(5deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1) rotateX(0);
+        opacity: 1;
+        background: linear-gradient(145deg, #0A0A0A, #1E1E1E);
+    }
+}
+
+/* Green Zoom - Success Pulse */
+@keyframes zoomEmerald {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        background: rgba(46, 139, 86, 0.2);
+        border: 2px solid #50C878;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ========== ROTATE ANIMATIONS SUITE ========== */
+
+/* Gold Rotate - Premium Loading */
+@keyframes rotateGold {
+    0% {
+        transform: rotate(0deg);
+        border-top-color: #FFD700;
+        border-right-color: #DAA520;
+        border-bottom-color: #B8860B;
+        border-left-color: #CFB53B;
+    }
+    25% {
+        transform: rotate(90deg);
+        border-top-color: #DAA520;
+        border-right-color: #B8860B;
+        border-bottom-color: #CFB53B;
+        border-left-color: #FFD700;
+    }
+    50% {
+        transform: rotate(180deg);
+        border-top-color: #B8860B;
+        border-right-color: #CFB53B;
+        border-bottom-color: #FFD700;
+        border-left-color: #DAA520;
+    }
+    75% {
+        transform: rotate(270deg);
+        border-top-color: #CFB53B;
+        border-right-color: #FFD700;
+        border-bottom-color: #DAA520;
+        border-left-color: #B8860B;
+    }
+    100% {
+        transform: rotate(360deg);
+        border-top-color: #FFD700;
+        border-right-color: #DAA520;
+        border-bottom-color: #B8860B;
+        border-left-color: #CFB53B;
+    }
+}
+
+/* Blue Rotate - Interactive Loading */
+@keyframes rotateBlue {
+    0% {
+        transform: rotate(0deg) scale(1);
+        box-shadow: 0 0 5px #4169E1;
+    }
+    33% {
+        transform: rotate(120deg) scale(1.1);
+        box-shadow: 0 0 15px #1E90FF;
+    }
+    66% {
+        transform: rotate(240deg) scale(0.9);
+        box-shadow: 0 0 25px #0047AB;
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+        box-shadow: 0 0 5px #4169E1;
+    }
+}
+
+/* ========== PULSE ANIMATIONS SUITE ========== */
+
+/* Gold Pulse - Attention Grabber */
+@keyframes pulseGold {
+    0% {
+        transform: scale(1);
+        background: rgba(255, 215, 0, 0);
+        border-color: #DAA520;
+    }
+    50% {
+        transform: scale(1.05);
+        background: rgba(255, 215, 0, 0.1);
+        border-color: #FFD700;
+        box-shadow: 0 0 30px #FFD700;
+    }
+    100% {
+        transform: scale(1);
+        background: rgba(255, 215, 0, 0);
+        border-color: #DAA520;
+    }
+}
+
+/* Blue Pulse - Interactive */
+@keyframes pulseBlue {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+        background: linear-gradient(145deg, #4169E1, #1E90FF);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* Green Pulse - Success */
+@keyframes pulseEmerald {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 5px #2E8B57;
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px #50C878, 0 0 30px #2E8B57;
+    }
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 5px #2E8B57;
+    }
+}
+
+/* ========== SHAKE ANIMATIONS ========== */
+
+@keyframes shakeGold {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); color: #FFD700; }
+    20%, 40%, 60%, 80% { transform: translateX(5px); color: #DAA520; }
+}
+
+@keyframes shakeBlue {
+    0%, 100% { transform: translateX(0); border-color: #4169E1; }
+    25% { transform: translateX(-8px); border-color: #1E90FF; }
+    75% { transform: translateX(8px); border-color: #0047AB; }
+}
+
+/* ========== UTILITY CLASSES - DARK THEME ========== */
+
+/* Background Classes */
+.bg-rich-black { background-color: #0A0A0A; }
+.bg-charcoal { background-color: #1E1E1E; }
+.bg-ebony { background-color: #2A2A2A; }
+
+/* Border Classes */
+.border-gold { border: 2px solid #FFD700; }
+.border-blue { border: 2px solid #4169E1; }
+.border-green { border: 2px solid #2E8B57; }
+
+/* Text Colors - No White */
+.text-gold { color: #FFD700; }
+.text-gold-antique { color: #DAA520; }
+.text-blue { color: #4169E1; }
+.text-blue-sapphire { color: #0F52BA; }
+.text-green { color: #2E8B57; }
+.text-green-emerald { color: #50C878; }
+
+/* Premium Animation Classes */
+.float-gold { animation: floatGold 4s ease-in-out infinite; }
+.float-blue { animation: floatBlue 3.5s ease-in-out infinite; }
+.float-emerald { animation: floatEmerald 4.5s ease-in-out infinite; }
+
+.glow-gold { animation: glowGold 3s ease-in-out infinite; }
+.glow-blue { animation: glowBlue 2.5s ease-in-out infinite; }
+.glow-emerald { animation: glowEmerald 3.5s ease-in-out infinite; }
+
+.slide-left-gold { animation: slideLeftGold 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+.slide-right-blue { animation: slideRightBlue 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+.slide-up-emerald { animation: slideUpEmerald 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+
+.zoom-gold { animation: zoomGold 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.zoom-blue { animation: zoomBlue 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.zoom-emerald { animation: zoomEmerald 1s ease-in-out infinite; }
+
+.rotate-gold { animation: rotateGold 2s linear infinite; }
+.rotate-blue { animation: rotateBlue 1.5s linear infinite; }
+
+.pulse-gold { animation: pulseGold 2s ease-in-out infinite; }
+.pulse-blue { animation: pulseBlue 1.5s ease-in-out infinite; }
+.pulse-emerald { animation: pulseEmerald 2.5s ease-in-out infinite; }
+
+.shake-gold { animation: shakeGold 0.5s ease-in-out; }
+.shake-blue { animation: shakeBlue 0.6s ease-in-out; }
+
+/* Hover Effects - Dark Theme */
+.hover-gold:hover {
+    color: #FFD700;
+    border-color: #FFD700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.hover-blue:hover {
+    color: #4169E1;
+    border-color: #4169E1;
+    box-shadow: 0 0 30px rgba(65, 105, 225, 0.3);
+    transition: all 0.3s ease;
+}
+
+.hover-green:hover {
+    color: #2E8B57;
+    border-color: #2E8B57;
+    box-shadow: 0 0 30px rgba(46, 139, 86, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Loading Spinner */
+.spinner-gold {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #2A2A2A;
+    border-top-color: #FFD700;
+    border-right-color: #DAA520;
+    border-bottom-color: #B8860B;
+    border-radius: 50%;
+    animation: rotateGold 1s linear infinite;
+}
+
+.spinner-blue {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #2A2A2A;
+    border-top-color: #4169E1;
+    border-right-color: #1E90FF;
+    border-bottom-color: #0047AB;
+    border-radius: 50%;
+    animation: rotateBlue 1s linear infinite;
+}
+
+/* Progress Bar Animations */
+@keyframes progressGold {
+    0% { width: 0%; background: #DAA520; }
+    50% { width: 50%; background: #FFD700; }
+    100% { width: 100%; background: #B8860B; }
+}
+
+@keyframes progressBlue {
+    0% { width: 0%; background: #4169E1; }
+    50% { width: 50%; background: #1E90FF; }
+    100% { width: 100%; background: #0047AB; }
+}
+
+.progress-gold {
+    animation: progressGold 2s ease-in-out forwards;
+    box-shadow: 0 0 10px #FFD700;
+}
+
+.progress-blue {
+    animation: progressBlue 2s ease-in-out forwards;
+    box-shadow: 0 0 10px #4169E1;
+}
+
+/* Ripple Effect */
+@keyframes rippleGold {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.3),
+                    0 0 0 10px rgba(255, 215, 0, 0.2),
+                    0 0 0 20px rgba(255, 215, 0, 0.1);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(255, 215, 0, 0),
+                    0 0 0 20px rgba(255, 215, 0, 0),
+                    0 0 0 30px rgba(255, 215, 0, 0);
+    }
+}
+
+.ripple-gold {
+    animation: rippleGold 1.5s ease-out infinite;
+}
+
+/* Neon Pulse */
+@keyframes neonPulseBlue {
+    0%, 100% {
+        text-shadow: 0 0 5px #4169E1,
+                     0 0 10px #4169E1,
+                     0 0 20px #4169E1;
+    }
+    50% {
+        text-shadow: 0 0 10px #1E90FF,
+                     0 0 20px #1E90FF,
+                     0 0 40px #1E90FF;
+    }
+}
+
+.neon-blue {
+    animation: neonPulseBlue 2s ease-in-out infinite;
+}
+
+/* Media Queries for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .float-gold, .float-blue, .float-emerald,
+    .glow-gold, .glow-blue, .glow-emerald,
+    .pulse-gold, .pulse-blue, .pulse-emerald {
+        animation: none !important;
+        box-shadow: none !important;
+    }
+}

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ========== PREMIUM META TAGS ========== -->
+    <title>Intelligence Contribution | PMA Long Course</title>
+    <meta name="description" content="Contribute questions and earn Army Coins - Join the intelligence network">
+    <meta name="author" content="PMA Long Course - Intelligence Division">
+    
+    <!-- ========== PREMIUM FONTS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Black+Ops+One&display=swap" rel="stylesheet">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js for 3D Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        /* ========== PREMIUM MILITARY DESIGN SYSTEM ========== */
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #DAA520;
+            --tertiary-gold: #B8860B;
+            --primary-emerald: #2E8B57;
+            --secondary-emerald: #228B22;
+            --primary-onyx: #0A0A0A;
+            --secondary-onyx: #1A1A1A;
+            --tertiary-onyx: #232323;
+            --text-luxury: #E0E0E0;
+            --text-dim: #808080;
+            --text-muted: #6B7280;
+            
+            /* Military Gradients */
+            --gradient-camouflage: linear-gradient(135deg, #2d5a27, #1e3a1a, #0f2b0c);
+            --gradient-gold: linear-gradient(135deg, #FFD700, #DAA520, #B8860B);
+            --gradient-emerald: linear-gradient(135deg, #2E8B57, #228B22, #006400);
+            --gradient-onyx: linear-gradient(145deg, #0A0A0A, #1A1A1A, #232323);
+            --gradient-blood: linear-gradient(135deg, #8B0000, #B22222, #DC143C);
+            
+            /* Shadows */
+            --shadow-gold: 0 20px 40px -10px rgba(255, 215, 0, 0.3);
+            --shadow-emerald: 0 20px 40px -10px rgba(46, 139, 86, 0.3);
+            --shadow-3d: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            --shadow-war: 0 0 30px rgba(255, 0, 0, 0.2);
+        }
+
+        /* ========== BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-onyx);
+            color: var(--text-luxury);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* ========== 3D WAR BACKGROUND CANVAS ========== */
+        #canvas-3d-war {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.9;
+        }
+
+       
+
+        /* ========== 3D FLOATING MILITARY ICONS ========== */
+        .military-icon-3d {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.15);
+            animation: floatMilitary 8s infinite alternate;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+        }
+
+        @keyframes floatMilitary {
+            0% { 
+                transform: translateZ(0px) translateY(0px) rotate(0deg) scale(1);
+                opacity: 0.1;
+            }
+            100% { 
+                transform: translateZ(150px) translateY(-50px) rotate(20deg) scale(1.5);
+                opacity: 0.3;
+            }
+        }
+
+        .military-icon-3d:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .military-icon-3d:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; font-size: 4rem; }
+        .military-icon-3d:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; }
+        .military-icon-3d:nth-child(4) { bottom: 40%; right: 20%; animation-delay: 3s; font-size: 3.5rem; }
+        .military-icon-3d:nth-child(5) { top: 50%; left: 80%; animation-delay: 4s; }
+        .military-icon-3d:nth-child(6) { bottom: 10%; left: 40%; animation-delay: 5s; font-size: 4.5rem; }
+
+        /* ========== PREMIUM NAVIGATION - INTELLIGENCE DIVISION ========== */
+        .nav-intelligence {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 2px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .nav-intelligence::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.2), 
+                transparent
+            );
+            animation: tacticalScan 8s infinite;
+        }
+
+        @keyframes tacticalScan {
+            0% { transform: translateX(-100%); }
+            20% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .intelligence-badge {
+            font-family: 'Black Ops One', cursive;
+            font-size: 1.5rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .insignia {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .insignia::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #2E8B57);
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulseInsignia 2s infinite;
+        }
+
+        @keyframes pulseInsignia {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        /* ========== HOLOGRAPHIC STAT CARDS ========== */
+        .stat-card-hologram {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .stat-card-hologram::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.1), 
+                transparent
+            );
+            transform: translateX(-100%);
+            animation: hologramScan 3s infinite;
+        }
+
+        @keyframes hologramScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stat-number-glow {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        /* ========== INTELLIGENCE COMMAND CARDS ========== */
+        .command-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            border-radius: 30px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .command-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 215, 0, 0.3), 
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .command-card:hover::before {
+            opacity: 1;
+        }
+
+        .command-card:hover {
+            transform: translateY(-10px) translateZ(30px) rotateX(2deg) rotateY(2deg);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .priority-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            color: #0A0A0A;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transform: rotate(10deg) translateZ(30px);
+            animation: priorityPulse 2s infinite;
+            box-shadow: var(--shadow-gold);
+        }
+
+        @keyframes priorityPulse {
+            0% { transform: rotate(10deg) translateZ(30px) scale(1); }
+            50% { transform: rotate(10deg) translateZ(40px) scale(1.1); }
+            100% { transform: rotate(10deg) translateZ(30px) scale(1); }
+        }
+
+        /* ========== TACTICAL FORM FIELDS ========== */
+        .tactical-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(35, 35, 35, 0.6);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            color: var(--text-luxury);
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .tactical-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2), var(--shadow-gold);
+            background: rgba(45, 45, 45, 0.8);
+            transform: translateZ(20px) scale(1.02);
+        }
+
+        .tactical-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tactical-select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(35, 35, 35, 0.6);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            color: var(--text-luxury);
+            font-size: 1rem;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23FFD700'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+        }
+
+        /* ========== TACTICAL BUTTONS ========== */
+        .btn-tactical {
+            position: relative;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(46, 139, 86, 0.2));
+            backdrop-filter: blur(5px);
+            border: 2px solid #FFD700;
+            border-radius: 50px;
+            color: #FFD700;
+            font-weight: 700;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .btn-tactical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.3), 
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .btn-tactical:hover::before {
+            left: 100%;
+        }
+
+        .btn-tactical:hover {
+            transform: translateY(-3px) translateZ(20px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ========== REWARD BADGE ========== */
+        .reward-badge-3d {
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            color: #0A0A0A;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transform: translateZ(15px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ========== GUIDELINE CARDS ========== */
+        .guideline-card {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .guideline-card:hover {
+            border-color: #FFD700;
+            transform: translateX(5px) translateZ(10px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ========== RECENT CONTRIBUTION ITEMS ========== */
+        .contribution-item {
+            background: rgba(35, 35, 35, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contribution-item:hover {
+            border-color: #FFD700;
+            transform: translateX(5px) translateZ(10px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ========== RADAR SCAN ANIMATION ========== */
+        .radar-scan {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1), transparent 70%);
+            animation: radarRotate 10s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes radarRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-onyx);
+            border-left: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-emerald));
+            border-radius: 10px;
+            border: 2px solid var(--primary-onyx);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D War Background Canvas -->
+    <canvas id="canvas-3d-war"></canvas>
+
+    <!-- Cursor Scope Effect -->
+    <div class="cursor-scope" id="cursorScope"></div>
+
+    <!-- 3D Floating Military Icons -->
+    <div class="military-icon-3d"><i class="fas fa-tank"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-jet-fighter"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-medal"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-flag"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-shield-halved"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-bomb"></i></div>
+
+    <!-- Radar Scan Overlay -->
+    <div class="radar-scan"></div>
+
+    <!-- ========== INTELLIGENCE DIVISION NAVIGATION ========== -->
+    <nav class="nav-intelligence">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <!-- Intelligence Insignia -->
+                <div class="flex items-center space-x-4 group">
+                    <div class="insignia">
+                        <span class="text-[#0A0A0A] text-2xl font-black">⚡</span>
+                    </div>
+                    <div>
+                        <h1 class="intelligence-badge">INTELLIGENCE DIVISION</h1>
+                        <p class="text-xs text-[#808080] tracking-widest">QUESTION ACQUISITION UNIT</p>
+                    </div>
+                </div>
+                
+                <!-- Command Center Status -->
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                <div class="absolute -inset-1 bg-green-500 rounded-full blur opacity-30"></div>
+                            </div>
+                            <span class="text-sm text-[#808080] hidden md:inline">ACTIVE</span>
+                        </div>
+                        <span id="userCoins" class="reward-badge-3d">
+                            <i class="fas fa-coins"></i> 100
+                        </span>
+                    </div>
+                    
+                    <a href="dashboard.html" class="text-[#E0E0E0] hover:text-[#FFD700] transition flex items-center gap-2">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="hidden md:inline">COMMAND DASHBOARD</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container mx-auto px-6 py-8 max-w-4xl">
+        
+        <!-- Header with Battlefield Stats -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-black mb-2">
+                    <span class="bg-gradient-to-r from-[#FFD700] to-[#2E8B57] bg-clip-text text-transparent">
+                        INTELLIGENCE ACQUISITION
+                    </span>
+                </h1>
+                <p class="text-[#808080] flex items-center">
+                    <i class="fas fa-microchip text-[#FFD700] mr-2"></i>
+                    CONTRIBUTE TO THE QUESTION DATABASE • EARN COINS
+                </p>
+            </div>
+            
+            <!-- User Battle Stats -->
+            <div class="stat-card-hologram">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-scroll text-[#FFD700] text-2xl"></i>
+                    <div>
+                        <span class="text-xs text-[#808080]">YOUR CONTRIBUTIONS</span>
+                        <span class="stat-number-glow ml-2" id="userContributions">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intelligence Reward Alert -->
+        <div class="command-card mb-8">
+            <div class="priority-badge">
+                <i class="fas fa-bolt mr-1"></i> LIMITED OPERATION
+            </div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="text-5xl animate-pulse">🎁</div>
+                    <div>
+                        <h3 class="text-2xl font-black text-[#FFD700]">OPERATION: INTELLIGENCE GATHERING</h3>
+                        <p class="text-[#808080]">Earn 50 coins per verified question • 100 coins bonus for first 5</p>
+                    </div>
+                </div>
+                <div class="reward-badge-3d text-lg px-6 py-3">
+                    <i class="fas fa-bolt"></i>
+                    ACTIVE
+                </div>
+            </div>
+        </div>
+
+        <!-- Contribution Form Card -->
+        <div class="command-card">
+            <div class="priority-badge">
+                <i class="fas fa-pen-alt mr-1"></i> NEW MISSION
+            </div>
+            
+            <!-- Form Header -->
+            <div class="border-b border-[#FFD700] border-opacity-20 pb-6 mb-6">
+                <h2 class="text-2xl font-black text-[#FFD700] flex items-center">
+                    <i class="fas fa-plus-circle mr-3"></i>
+                    SUBMIT INTELLIGENCE REPORT
+                </h2>
+                <p class="text-[#808080] text-sm mt-1">Provide accurate information for the database</p>
+            </div>
+            
+            <!-- Form Body -->
+            <form id="contributeForm" class="space-y-6">
+                <!-- Exam Type Selection -->
+                <div>
+                    <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                        <i class="fas fa-tag mr-2"></i>
+                        TARGET OPERATION
+                    </label>
+                    <select id="examType" required class="tactical-select">
+                        <option value="" disabled selected>SELECT MISSION TYPE</option>
+                        <option value="pma">PMA Long Course</option>
+                        <option value="issb">ISSB</option>
+                        <option value="paf">PAF</option>
+                        <option value="navy">Navy</option>
+                    </select>
+                </div>
+                
+                <!-- Question Text -->
+                <div>
+                    <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                        <i class="fas fa-question-circle mr-2"></i>
+                        INTELLIGENCE QUESTION
+                    </label>
+                    <textarea id="questionText" rows="3" required 
+                        placeholder="Enter your question here..."
+                        class="tactical-input"></textarea>
+                </div>
+                
+                <!-- Options -->
+                <div>
+                    <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                        <i class="fas fa-list-ol mr-2"></i>
+                        TARGET OPTIONS
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input type="text" id="optionA" placeholder="Option A" required
+                            class="tactical-input">
+                        <input type="text" id="optionB" placeholder="Option B" required
+                            class="tactical-input">
+                        <input type="text" id="optionC" placeholder="Option C" required
+                            class="tactical-input">
+                        <input type="text" id="optionD" placeholder="Option D" required
+                            class="tactical-input">
+                    </div>
+                </div>
+                
+                <!-- Correct Answer & Difficulty -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            CORRECT TARGET
+                        </label>
+                        <select id="correctAnswer" required class="tactical-select">
+                            <option value="" disabled selected>SELECT CORRECT</option>
+                            <option value="0">A is correct</option>
+                            <option value="1">B is correct</option>
+                            <option value="2">C is correct</option>
+                            <option value="3">D is correct</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            MISSION DIFFICULTY
+                        </label>
+                        <select id="difficulty" required class="tactical-select">
+                            <option value="easy">EASY - Basic Intelligence</option>
+                            <option value="medium" selected>MEDIUM - Standard</option>
+                            <option value="hard">HARD - Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Explanation -->
+                <div>
+                    <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        OPERATION BRIEF (Optional)
+                    </label>
+                    <textarea id="explanation" rows="2" 
+                        placeholder="Explain why this intelligence is correct..."
+                        class="tactical-input"></textarea>
+                </div>
+                
+                <!-- Reference & Tags -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                            <i class="fas fa-book mr-2"></i>
+                            SOURCE REFERENCE
+                        </label>
+                        <input type="text" id="reference" 
+                            placeholder="e.g., PMA Past Paper 2023"
+                            class="tactical-input">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-[#FFD700] mb-2">
+                            <i class="fas fa-hashtag mr-2"></i>
+                            CLASSIFICATION TAGS
+                        </label>
+                        <input type="text" id="tags" 
+                            placeholder="gk, islamiat, studies"
+                            class="tactical-input">
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="btn-tactical mt-8">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>SUBMIT INTELLIGENCE REPORT</span>
+                    <span class="reward-badge-3d">+50 COINS</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Guidelines & Intelligence Brief -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <!-- Guidelines Card -->
+            <div class="guideline-card">
+                <h3 class="font-black text-[#FFD700] mb-4 flex items-center">
+                    <i class="fas fa-clipboard-list mr-2"></i>
+                    OPERATION PROTOCOLS
+                </h3>
+                <ul class="space-y-3 text-[#808080]">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-[#FFD700] mr-2 mt-1"></i>
+                        Intelligence must be accurate and verified
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-[#FFD700] mr-2 mt-1"></i>
+                        No corrupted or false data
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-[#FFD700] mr-2 mt-1"></i>
+                        Provide clear operational brief
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Rewards Card -->
+            <div class="guideline-card">
+                <h3 class="font-black text-[#FFD700] mb-4 flex items-center">
+                    <i class="fas fa-star mr-2"></i>
+                    MISSION REWARDS
+                </h3>
+                <ul class="space-y-3 text-[#808080]">
+                    <li class="flex items-start">
+                        <i class="fas fa-coins text-[#FFD700] mr-2 mt-1"></i>
+                        50 coins per approved intelligence
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-coins text-[#FFD700] mr-2 mt-1"></i>
+                        100 coins bonus for first 5 reports
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-crown text-[#FFD700] mr-2 mt-1"></i>
+                        Top contributors get elite access
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Recent Intelligence Reports -->
+        <div class="command-card mt-6">
+            <h3 class="text-xl font-black text-[#FFD700] mb-4 flex items-center">
+                <i class="fas fa-history mr-2"></i>
+                YOUR RECENT INTELLIGENCE
+            </h3>
+            <div id="recentContributions" class="space-y-3">
+                <!-- Populated by JavaScript -->
+                <div class="text-center py-8">
+                    <i class="fas fa-database text-5xl text-[#FFD700] mb-4 opacity-30"></i>
+                    <p class="text-[#808080]">No intelligence reports submitted</p>
+                    <p class="text-sm text-[#808080] mt-2">Begin your first operation above</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="gamification.js"></script>
+
+    <!-- 3D War Background Script -->
+    <script>
+        // Three.js War Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas-3d-war'), alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Soldier Particles (represented by small cubes)
+        const soldierCount = 500;
+        const soldierGeometry = new THREE.BoxGeometry(0.1, 0.2, 0.1);
+        
+        const goldSoldiers = [];
+        const greenSoldiers = [];
+        
+        for(let i = 0; i < soldierCount; i++) {
+            const material = new THREE.MeshBasicMaterial({ 
+                color: i % 2 === 0 ? 0xFFD700 : 0x2E8B57,
+                transparent: true,
+                opacity: 0.3
+            });
+            const soldier = new THREE.Mesh(soldierGeometry, material);
+            
+            soldier.position.x = (Math.random() - 0.5) * 40;
+            soldier.position.y = (Math.random() - 0.5) * 40;
+            soldier.position.z = (Math.random() - 0.5) * 40;
+            
+            soldier.rotation.x = Math.random() * Math.PI;
+            soldier.rotation.y = Math.random() * Math.PI;
+            
+            scene.add(soldier);
+            
+            if (i % 2 === 0) {
+                goldSoldiers.push(soldier);
+            } else {
+                greenSoldiers.push(soldier);
+            }
+        }
+        
+        // Smoke Particles
+        const smokeGeometry = new THREE.BufferGeometry();
+        const smokeCount = 300;
+        const smokePositions = new Float32Array(smokeCount * 3);
+        
+        for(let i = 0; i < smokeCount * 3; i += 3) {
+            smokePositions[i] = (Math.random() - 0.5) * 50;
+            smokePositions[i+1] = (Math.random() - 0.5) * 50;
+            smokePositions[i+2] = (Math.random() - 0.5) * 50;
+        }
+        
+        smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
+        
+        const smokeMaterial = new THREE.PointsMaterial({
+            size: 0.1,
+            color: 0x808080,
+            transparent: true,
+            opacity: 0.2,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const smokeParticles = new THREE.Points(smokeGeometry, smokeMaterial);
+        scene.add(smokeParticles);
+        
+        camera.position.z = 15;
+        camera.position.y = 5;
+        camera.rotation.x = -0.3;
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Animate soldiers
+            goldSoldiers.forEach((soldier, index) => {
+                soldier.rotation.y += 0.01;
+                soldier.position.y += Math.sin(Date.now() * 0.001 + index) * 0.01;
+            });
+            
+            greenSoldiers.forEach((soldier, index) => {
+                soldier.rotation.x += 0.01;
+                soldier.position.x += Math.cos(Date.now() * 0.001 + index) * 0.01;
+            });
+            
+            // Rotate smoke
+            smokeParticles.rotation.y += 0.0005;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Cursor Scope Effect
+        document.addEventListener('mousemove', (e) => {
+            const scope = document.getElementById('cursorScope');
+            scope.style.left = e.clientX + 'px';
+            scope.style.top = e.clientY + 'px';
+        });
+    </script>
+
+    <!-- Contribute Page Script -->
+    <script>
+        // Check authentication
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                showTacticalAlert('ACCESS DENIED', 'Authentication required for intelligence division', 'error');
+                setTimeout(() => window.location.href = 'login.html', 2000);
+                return;
+            }
+            
+            // Load user data
+            await loadUserData(user.uid);
+            await loadContributions(user.uid);
+        });
+        
+        // Load user data
+        async function loadUserData(userId) {
+            try {
+                const userDoc = await db.collection('users').doc(userId).get();
+                if (userDoc.exists) {
+                    const data = userDoc.data();
+                    document.getElementById('userCoins').innerHTML = `<i class="fas fa-coins"></i> ${data.coins || 100}`;
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+        
+        // Load user contributions
+        async function loadContributions(userId) {
+            try {
+                const snapshot = await db.collection('questionContributions')
+                    .where('userId', '==', userId)
+                    .orderBy('submittedAt', 'desc')
+                    .limit(5)
+                    .get();
+                
+                const container = document.getElementById('recentContributions');
+                
+                if (snapshot.empty) {
+                    return; // Keep default message
+                }
+                
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const status = data.status || 'pending';
+                    const statusColor = status === 'approved' ? 'text-green-500' : 
+                                      status === 'rejected' ? 'text-red-500' : 'text-yellow-500';
+                    const statusIcon = status === 'approved' ? 'fa-check-circle' : 
+                                      status === 'rejected' ? 'fa-times-circle' : 'fa-clock';
+                    
+                    html += `
+                        <div class="contribution-item">
+                            <div class="flex justify-between items-center">
+                                <div class="flex-1">
+                                    <p class="font-medium text-[#E0E0E0]">${data.question.substring(0, 50)}...</p>
+                                    <p class="text-xs text-[#808080] mt-1">${new Date(data.submittedAt).toLocaleDateString()}</p>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="${statusColor}"><i class="fas ${statusIcon} mr-1"></i>${status.toUpperCase()}</span>
+                                    ${data.status === 'approved' ? '<span class="reward-badge-3d text-sm">+50</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                document.getElementById('userContributions').textContent = snapshot.size;
+                
+            } catch (error) {
+                console.error('Error loading contributions:', error);
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('contributeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const user = auth.currentUser;
+            if (!user) {
+                showTacticalAlert('ERROR', 'Authentication required', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>TRANSMITTING...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Get form values
+                const questionData = {
+                    examType: document.getElementById('examType').value,
+                    question: document.getElementById('questionText').value,
+                    options: {
+                        A: document.getElementById('optionA').value,
+                        B: document.getElementById('optionB').value,
+                        C: document.getElementById('optionC').value,
+                        D: document.getElementById('optionD').value
+                    },
+                    correctAnswer: parseInt(document.getElementById('correctAnswer').value),
+                    difficulty: document.getElementById('difficulty').value,
+                    explanation: document.getElementById('explanation').value,
+                    reference: document.getElementById('reference').value,
+                    tags: document.getElementById('tags').value.split(',').map(t => t.trim()),
+                    
+                    userId: user.uid,
+                    userName: user.displayName || 'Anonymous',
+                    userEmail: user.email,
+                    status: 'pending',
+                    submittedAt: new Date().toISOString(),
+                    
+                    // Reward info
+                    rewardCoins: 50,
+                    rewardClaimed: false
+                };
+                
+                // Validate
+                if (!questionData.question || !questionData.options.A || !questionData.options.B || 
+                    !questionData.options.C || !questionData.options.D) {
+                    throw new Error('All options must be filled');
+                }
+                
+                // Save to Firestore
+                await db.collection('questionContributions').add(questionData);
+                
+                showTacticalAlert('SUCCESS', 'Intelligence report submitted for verification', 'success');
+                
+                // Reset form
+                e.target.reset();
+                
+                // Reload contributions
+                await loadContributions(user.uid);
+                
+            } catch (error) {
+                console.error('Error submitting question:', error);
+                showTacticalAlert('ERROR', error.message || 'Transmission failed', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Tactical Alert
+        function showTacticalAlert(title, message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-2xl z-50 animate-fade-in`;
+            
+            const colors = {
+                success: { bg: 'rgba(46, 139, 86, 0.9)', border: '#FFD700' },
+                error: { bg: 'rgba(178, 34, 34, 0.9)', border: '#FFD700' },
+                warning: { bg: 'rgba(218, 165, 32, 0.9)', border: '#FFD700' },
+                info: { bg: 'rgba(0, 0, 0, 0.9)', border: '#FFD700' }
+            };
+            
+            alert.style.background = colors[type].bg;
+            alert.style.borderLeft = `4px solid ${colors[type].border}`;
+            alert.style.backdropFilter = 'blur(10px)';
+            alert.style.border = '1px solid rgba(255, 215, 0, 0.3)';
+            
+            alert.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-times-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'} text-2xl text-[#FFD700]"></i>
+                    <div>
+                        <p class="font-black text-[#FFD700]">${title}</p>
+                        <p class="text-sm text-[#E0E0E0] mt-1">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            }, 4000);
+        }
+
+        // Mouse move effect for cards
+        document.querySelectorAll('.command-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>

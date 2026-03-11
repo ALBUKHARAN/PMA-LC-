@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ========== META TAGS ========== -->
+    <title>Premium Payment | PMA Long Course</title>
+    <meta name="description" content="Secure payment via Easypaisa, JazzCash, or UBL Bank">
+    <meta name="author" content="PMA Long Course">
+    
+    <!-- ========== PREMIUM FONTS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========== PREMIUM DESIGN SYSTEM ========== */
+        :root {
+            --primary: #0a0a0a;
+            --primary-light: #1a1a1a;
+            --accent-gold: #FFD700;
+            --accent-gold-dark: #DAA520;
+            --accent-green: #2E8B57;
+            --accent-red: #dc2626;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --bg-card: rgba(26, 26, 26, 0.95);
+            --border-light: rgba(255, 215, 0, 0.1);
+            --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .payment-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .payment-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 215, 0, 0.03) 0%, transparent 30%),
+                radial-gradient(circle at 70% 60%, rgba(46, 139, 86, 0.03) 0%, transparent 30%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== PREMIUM CARD ========== */
+        .premium-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-premium);
+            overflow: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        .premium-header {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .premium-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== PRICE TAG ========== */
+        .price-tag {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(46, 139, 86, 0.1));
+            border: 2px solid var(--accent-gold);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+        }
+
+        .price-tag .amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .price-tag .period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ========== PAYMENT METHOD CARDS ========== */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .method-card {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border: 2px solid #2a2a2a;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(255, 215, 0, 0.2);
+        }
+
+        .method-card.active {
+            border-color: var(--accent-gold);
+            background: linear-gradient(135deg, #1f1f1f, #151515);
+        }
+
+        .method-logo {
+            height: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .method-logo img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .method-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .method-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+
+        .badge-popular {
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        .badge-fast {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .badge-secure {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* ========== ACCOUNT DETAILS CARD ========== */
+        .account-card {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border: 2px dashed var(--accent-gold);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+            color: #000;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px -5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ========== FORM STYLES ========== */
+        .form-card {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--accent-gold);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            background: #0f0f0f;
+            border: 2px solid #2a2a2a;
+            border-radius: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .file-input {
+            background: #0f0f0f;
+            border: 2px dashed #2a2a2a;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+
+        .file-input:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+            color: #000;
+            border: none;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -10px rgba(255, 215, 0, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== TRUST BADGES ========== */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .trust-item {
+            text-align: center;
+        }
+
+        .trust-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-text {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* ========== TOAST NOTIFICATION ========== */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: #1a1a1a;
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-premium);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ========== LOADING SPINNER ========== */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0,0,0,0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="payment-bg"></div>
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-4xl px-4 py-8">
+        
+        <!-- Back Button -->
+        <a href="dashboard.html" class="inline-flex items-center text-gray-400 hover:text-[#FFD700] transition mb-6 group">
+            <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition"></i>
+            Back to Dashboard
+        </a>
+        
+        <!-- Premium Card -->
+        <div class="premium-card">
+            
+            <!-- Header -->
+            <div class="premium-header flex justify-between items-center">
+                <div>
+                    <h1>Premium Membership</h1>
+                    <p class="text-gray-400">Unlock all features • ISSB Simulation • Mentor Sessions</p>
+                </div>
+                <div class="price-tag">
+                    <span class="amount">₨500</span>
+                    <span class="period">/month</span>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="p-6 md:p-8">
+                
+                <!-- Payment Methods -->
+                <h2 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                    <i class="fas fa-credit-card mr-2"></i>
+                    Select Payment Method
+                </h2>
+                
+                <div class="method-grid">
+                    <!-- Easypaisa Card -->
+                    <div class="method-card" onclick="selectMethod('easypaisa')" id="method-easypaisa">
+                        <div class="method-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Easypaisa_logo.svg/1200px-Easypaisa_logo.svg.png" 
+                                 alt="Easypaisa" 
+                                 onerror="this.src='https://via.placeholder.com/150x50/FFD700/000000?text=Easypaisa'">
+                        </div>
+                        <div class="method-name">Easypaisa</div>
+                        <span class="method-badge badge-popular">Most Popular</span>
+                    </div>
+                    
+                    <!-- JazzCash Card -->
+                    <div class="method-card" onclick="selectMethod('jazzcash')" id="method-jazzcash">
+                        <div class="method-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JazzCash_logo.svg/1200px-JazzCash_logo.svg.png" 
+                                 alt="JazzCash"
+                                 onerror="this.src='https://via.placeholder.com/150x50/FFD700/000000?text=JazzCash'">
+                        </div>
+                        <div class="method-name">JazzCash</div>
+                        <span class="method-badge badge-fast">Fast Transfer</span>
+                    </div>
+                    
+                    <!-- UBL Bank Card -->
+                    <div class="method-card" onclick="selectMethod('ubl')" id="method-ubl">
+                        <div class="method-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/United_Bank_Limited_Logo.svg/1200px-United_Bank_Limited_Logo.svg.png" 
+                                 alt="UBL Bank"
+                                 onerror="this.src='https://via.placeholder.com/150x50/FFD700/000000?text=UBL+Bank'">
+                        </div>
+                        <div class="method-name">UBL Bank</div>
+                        <span class="method-badge badge-secure">IBAN Available</span>
+                    </div>
+                </div>
+                
+                <!-- Payment Details -->
+                <div id="paymentDetails">
+                    <!-- Easypaisa Details -->
+                    <div id="easypaisa-details" class="account-card">
+                        <h3 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Easypaisa_logo.svg/1200px-Easypaisa_logo.svg.png" 
+                                 alt="Easypaisa" class="h-6 mr-2">
+                            Easypaisa Account
+                        </h3>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Account Number</span>
+                            <div class="flex items-center gap-3">
+                                <span class="detail-value font-mono">0348 5379389</span>
+                                <button onclick="copyToClipboard('03485379389')" class="copy-btn">
+                                    <i class="far fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Account Title</span>
+                            <span class="detail-value">Muhammad Ali</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Amount</span>
+                            <span class="detail-value text-[#FFD700] text-xl">₨500</span>
+                        </div>
+                        
+                        <div class="bg-yellow-900/30 border border-yellow-600 rounded-xl p-4 mt-4">
+                            <p class="text-sm text-yellow-600 flex items-center gap-2">
+                                <i class="fas fa-info-circle"></i>
+                                Send exact amount & note transaction ID
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- JazzCash Details -->
+                    <div id="jazzcash-details" class="account-card hidden">
+                        <h3 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JazzCash_logo.svg/1200px-JazzCash_logo.svg.png" 
+                                 alt="JazzCash" class="h-6 mr-2">
+                            JazzCash Account
+                        </h3>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Mobile Number</span>
+                            <div class="flex items-center gap-3">
+                                <span class="detail-value font-mono">0348 5379389</span>
+                                <button onclick="copyToClipboard('03485379389')" class="copy-btn">
+                                    <i class="far fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Account Title</span>
+                            <span class="detail-value">Muhammad Ali</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Amount</span>
+                            <span class="detail-value text-[#FFD700] text-xl">₨500</span>
+                        </div>
+                        
+                        <div class="bg-blue-900/30 border border-blue-600 rounded-xl p-4 mt-4">
+                            <p class="text-sm text-blue-400 flex items-center gap-2">
+                                <i class="fas fa-lightbulb"></i>
+                                Open JazzCash app → Send Money → Enter number → Amount ₨500
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- UBL Bank Details -->
+                    <div id="ubl-details" class="account-card hidden">
+                        <h3 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/United_Bank_Limited_Logo.svg/1200px-United_Bank_Limited_Logo.svg.png" 
+                                 alt="UBL Bank" class="h-6 mr-2">
+                            UBL Bank Account
+                        </h3>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Bank Name</span>
+                            <span class="detail-value">United Bank Limited (UBL)</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Account Title</span>
+                            <span class="detail-value">Muhammad Ali</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Account Number</span>
+                            <div class="flex items-center gap-3">
+                                <span class="detail-value font-mono">1234-567890-01</span>
+                                <button onclick="copyToClipboard('123456789001')" class="copy-btn">
+                                    <i class="far fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">IBAN</span>
+                            <div class="flex items-center gap-3">
+                                <span class="detail-value font-mono">PK76UBBL1234567890</span>
+                                <button onclick="copyToClipboard('PK76UBBL1234567890')" class="copy-btn">
+                                    <i class="far fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Amount</span>
+                            <span class="detail-value text-[#FFD700] text-xl">₨500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Form -->
+                <div class="form-card">
+                    <h3 class="text-xl font-bold text-[#FFD700] mb-6 flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Confirm Payment
+                    </h3>
+                    
+                    <div class="step-indicator">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <span class="text-gray-400">Send Payment</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <span class="text-gray-400">Submit Details</span>
+                        </div>
+                    </div>
+                    
+                    <form id="paymentForm">
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-hashtag mr-1"></i>
+                                Transaction ID
+                            </label>
+                            <input type="text" id="transactionId" class="input-field" 
+                                   placeholder="e.g., T12345678" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-credit-card mr-1"></i>
+                                Payment Method
+                            </label>
+                            <select id="paymentMethod" class="input-field">
+                                <option value="easypaisa">Easypaisa</option>
+                                <option value="jazzcash">JazzCash</option>
+                                <option value="ubl">UBL Bank</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-phone mr-1"></i>
+                                Mobile Number (Optional)
+                            </label>
+                            <input type="tel" id="mobileNumber" class="input-field" 
+                                   placeholder="03xx xxxxxxx">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-camera mr-1"></i>
+                                Payment Screenshot
+                            </label>
+                            <div class="file-input" onclick="document.getElementById('screenshot').click()">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-[#FFD700] mb-2"></i>
+                                <p class="text-gray-400">Click to upload or drag and drop</p>
+                                <p class="text-xs text-gray-600 mt-1">PNG, JPG up to 5MB</p>
+                            </div>
+                            <input type="file" id="screenshot" accept="image/*" class="hidden">
+                        </div>
+                        
+                        <button type="submit" id="submitBtn" class="submit-btn">
+                            <i class="fas fa-check-circle"></i>
+                            Submit Payment Proof
+                        </button>
+                        
+                        <p class="text-center text-gray-500 text-sm mt-4">
+                            <i class="fas fa-clock mr-1"></i>
+                            Premium activates within 2 hours
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fas fa-lock"></i></div>
+                        <div class="trust-text">Secure Payment</div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="trust-text">2 Hour Activation</div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fas fa-headset"></i></div>
+                        <div class="trust-text">24/7 Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="whatsapp-payment.js"></script>
+
+    <!-- Payment Script -->
+    <script>
+        (function() {
+            'use strict';
+            
+            const CONFIG = {
+                amount: 500,
+                currency: 'PKR'
+            };
+            
+            const State = {
+                selectedMethod: 'easypaisa'
+            };
+            
+            const elements = {
+                transactionId: document.getElementById('transactionId'),
+                paymentMethod: document.getElementById('paymentMethod'),
+                mobileNumber: document.getElementById('mobileNumber'),
+                screenshot: document.getElementById('screenshot'),
+                submitBtn: document.getElementById('submitBtn')
+            };
+            
+            // Select Payment Method
+            window.selectMethod = function(method) {
+                State.selectedMethod = method;
+                
+                document.querySelectorAll('.method-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                document.getElementById(`method-${method}`).classList.add('active');
+                
+                document.querySelectorAll('.account-card').forEach(card => {
+                    card.classList.add('hidden');
+                });
+                document.getElementById(`${method}-details`).classList.remove('hidden');
+                
+                elements.paymentMethod.value = method;
+            };
+            
+            // Copy to Clipboard
+            window.copyToClipboard = async function(text) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast('Copied!', 'success');
+                } catch (err) {
+                    showToast('Failed to copy', 'error');
+                }
+            };
+            
+            // Show Toast
+            function showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+            
+            // Form Submission
+            document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const user = auth.currentUser;
+                if (!user) {
+                    showToast('Please login first', 'error');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    return;
+                }
+                
+                if (!elements.transactionId.value.trim()) {
+                    showToast('Enter transaction ID', 'error');
+                    return;
+                }
+                
+                elements.submitBtn.disabled = true;
+                elements.submitBtn.innerHTML = '<span class="spinner mr-2"></span>Submitting...';
+                
+                try {
+                    await db.collection('paymentRequests').add({
+                        userId: user.uid,
+                        userEmail: user.email,
+                        userName: user.displayName || 'Unknown',
+                        transactionId: elements.transactionId.value,
+                        paymentMethod: State.selectedMethod,
+                        amount: CONFIG.amount,
+                        currency: CONFIG.currency,
+                        mobileNumber: elements.mobileNumber.value,
+                        status: 'pending',
+                        submittedAt: new Date().toISOString()
+                    });
+                    
+                    showToast('Payment submitted!', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html?payment=pending';
+                    }, 2000);
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    showToast('Submission failed', 'error');
+                    elements.submitBtn.disabled = false;
+                    elements.submitBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Submit Payment Proof';
+                }
+            });
+            
+            // Initialize
+            document.addEventListener('DOMContentLoaded', () => {
+                auth.onAuthStateChanged(user => {
+                    if (!user) {
+                        showToast('Please login', 'warning');
+                        setTimeout(() => window.location.href = 'login.html', 1500);
+                    }
+                });
+                
+                selectMethod('easypaisa');
+            });
+            
+        })();
+    </script>
+</body>
+</html>

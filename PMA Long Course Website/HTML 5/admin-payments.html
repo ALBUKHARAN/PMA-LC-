@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ========== PREMIUM META TAGS ========== -->
+    <title>Elite Command Center | PMA Long Course</title>
+    <meta name="description" content="Military-grade payment verification command center">
+    <meta name="author" content="PMA Long Course - High Command">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- ========== PREMIUM FONTS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Black+Ops+One&display=swap" rel="stylesheet">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js for 3D Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        /* ========== PREMIUM MILITARY DESIGN SYSTEM ========== */
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #DAA520;
+            --tertiary-gold: #B8860B;
+            --primary-emerald: #2E8B57;
+            --secondary-emerald: #228B22;
+            --primary-onyx: #0A0A0A;
+            --secondary-onyx: #1A1A1A;
+            --tertiary-onyx: #232323;
+            --text-luxury: #E0E0E0;
+            --text-dim: #808080;
+            
+            /* Military Gradients */
+            --gradient-camouflage: linear-gradient(135deg, #2d5a27, #1e3a1a, #0f2b0c);
+            --gradient-gold: linear-gradient(135deg, #FFD700, #DAA520, #B8860B);
+            --gradient-emerald: linear-gradient(135deg, #2E8B57, #228B22, #006400);
+            --gradient-onyx: linear-gradient(145deg, #0A0A0A, #1A1A1A, #232323);
+            --gradient-blood: linear-gradient(135deg, #8B0000, #B22222, #DC143C);
+            
+            /* Shadows */
+            --shadow-gold: 0 20px 40px -10px rgba(255, 215, 0, 0.3);
+            --shadow-emerald: 0 20px 40px -10px rgba(46, 139, 86, 0.3);
+            --shadow-3d: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            --shadow-war: 0 0 30px rgba(255, 0, 0, 0.2);
+        }
+
+        /* ========== BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-onyx);
+            color: var(--text-luxury);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* ========== 3D WAR BACKGROUND CANVAS ========== */
+        #canvas-3d-war {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.9;
+        }
+
+  
+
+        /* ========== 3D FLOATING MILITARY ICONS ========== */
+        .military-icon-3d {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.15);
+            animation: floatMilitary 8s infinite alternate;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+        }
+
+        @keyframes floatMilitary {
+            0% { 
+                transform: translateZ(0px) translateY(0px) rotate(0deg) scale(1);
+                opacity: 0.1;
+            }
+            100% { 
+                transform: translateZ(150px) translateY(-50px) rotate(20deg) scale(1.5);
+                opacity: 0.3;
+            }
+        }
+
+        .military-icon-3d:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .military-icon-3d:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; font-size: 4rem; }
+        .military-icon-3d:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; }
+        .military-icon-3d:nth-child(4) { bottom: 40%; right: 20%; animation-delay: 3s; font-size: 3.5rem; }
+        .military-icon-3d:nth-child(5) { top: 50%; left: 80%; animation-delay: 4s; }
+        .military-icon-3d:nth-child(6) { bottom: 10%; left: 40%; animation-delay: 5s; font-size: 4.5rem; }
+
+        /* ========== PREMIUM NAVIGATION - MILITARY STYLE ========== */
+        .nav-military {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 2px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .nav-military::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.2), 
+                transparent
+            );
+            animation: tacticalScan 8s infinite;
+        }
+
+        @keyframes tacticalScan {
+            0% { transform: translateX(-100%); }
+            20% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .military-badge {
+            font-family: 'Black Ops One', cursive;
+            font-size: 1.5rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .rank-insignia {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .rank-insignia::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #2E8B57);
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulseInsignia 2s infinite;
+        }
+
+        @keyframes pulseInsignia {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        /* ========== HOLOGRAPHIC STAT CARDS ========== */
+        .stat-card-hologram {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .stat-card-hologram::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.1), 
+                transparent
+            );
+            transform: translateX(-100%);
+            animation: hologramScan 3s infinite;
+        }
+
+        @keyframes hologramScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stat-card-hologram:hover {
+            transform: translateY(-5px) translateZ(20px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .stat-number-glow {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        /* ========== MILITARY COMMAND CARDS ========== */
+        .command-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            border-radius: 30px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .command-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 215, 0, 0.3), 
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .command-card:hover::before {
+            opacity: 1;
+        }
+
+        .command-card:hover {
+            transform: translateY(-10px) translateZ(30px) rotateX(2deg) rotateY(2deg);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .priority-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--gradient-blood);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transform: rotate(10deg) translateZ(30px);
+            animation: priorityPulse 2s infinite;
+            box-shadow: var(--shadow-war);
+        }
+
+        @keyframes priorityPulse {
+            0% { transform: rotate(10deg) translateZ(30px) scale(1); }
+            50% { transform: rotate(10deg) translateZ(40px) scale(1.1); }
+            100% { transform: rotate(10deg) translateZ(30px) scale(1); }
+        }
+
+        /* ========== TACTICAL BUTTONS ========== */
+        .btn-tactical {
+            position: relative;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(46, 139, 86, 0.2));
+            backdrop-filter: blur(5px);
+            border: 2px solid #FFD700;
+            border-radius: 50px;
+            color: #FFD700;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-tactical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.3), 
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .btn-tactical:hover::before {
+            left: 100%;
+        }
+
+        .btn-tactical:hover {
+            transform: translateY(-2px) translateZ(15px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, rgba(46, 139, 86, 0.3), rgba(0, 100, 0, 0.3));
+            border-color: #2E8B57;
+            color: #2E8B57;
+        }
+
+        .btn-reject {
+            background: linear-gradient(135deg, rgba(178, 34, 34, 0.3), rgba(139, 0, 0, 0.3));
+            border-color: #B22222;
+            color: #B22222;
+        }
+
+        /* ========== STATUS BADGES - MILITARY GRADE ========== */
+        .status-badge-3d {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: badgeGlow 2s infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            0% { filter: drop-shadow(0 0 5px currentColor); }
+            100% { filter: drop-shadow(0 0 15px currentColor); }
+        }
+
+        .status-pending-3d {
+            background: linear-gradient(135deg, #92400e, #b45309);
+            color: #FCD34D;
+            border-left: 4px solid #FBBF24;
+        }
+
+        .status-verified-3d {
+            background: linear-gradient(135deg, #065f46, #047857);
+            color: #A7F3D0;
+            border-left: 4px solid #10B981;
+        }
+
+        .status-rejected-3d {
+            background: linear-gradient(135deg, #991b1b, #b91c1c);
+            color: #FECACA;
+            border-left: 4px solid #EF4444;
+        }
+
+        /* ========== 3D TAB BUTTONS ========== */
+        .tab-3d {
+            position: relative;
+            padding: 1rem 2rem;
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: var(--text-dim);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .tab-3d.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(46, 139, 86, 0.2));
+            color: #FFD700;
+            border-color: #FFD700;
+            transform: translateZ(20px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .tab-3d::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab-3d.active::before {
+            transform: scaleX(1);
+        }
+
+        /* ========== 3D SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-onyx);
+            border-left: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-emerald));
+            border-radius: 10px;
+            border: 2px solid var(--primary-onyx);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary-gold), var(--secondary-emerald));
+        }
+
+        /* ========== RADAR SCAN ANIMATION ========== */
+        .radar-scan {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1), transparent 70%);
+            animation: radarRotate 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes radarRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== MILITARY INSIGNIA ========== */
+        .military-insignia {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+            color: rgba(255, 215, 0, 0.1);
+            transform: rotate(10deg);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D War Background Canvas -->
+    <canvas id="canvas-3d-war"></canvas>
+
+    <!-- Cursor Scope Effect -->
+    <div class="cursor-scope" id="cursorScope"></div>
+
+    <!-- 3D Floating Military Icons -->
+    <div class="military-icon-3d"><i class="fas fa-tank"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-jet-fighter"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-medal"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-flag"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-shield-halved"></i></div>
+    <div class="military-icon-3d"><i class="fas fa-bomb"></i></div>
+
+    <!-- Radar Scan Overlay -->
+    <div class="radar-scan"></div>
+
+    <!-- ========== MILITARY COMMAND NAVIGATION ========== -->
+    <nav class="nav-military">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <!-- Command Insignia -->
+                <div class="flex items-center space-x-4 group">
+                    <div class="rank-insignia">
+                        <span class="text-[#0A0A0A] text-2xl font-black">⚔️</span>
+                    </div>
+                    <div>
+                        <h1 class="military-badge">HIGH COMMAND</h1>
+                        <p class="text-xs text-[#808080] tracking-widest">ELITE PAYMENT VERIFICATION UNIT</p>
+                    </div>
+                </div>
+                
+                <!-- Command Center Status -->
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="relative">
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                            <div class="absolute -inset-1 bg-green-500 rounded-full blur opacity-30"></div>
+                        </div>
+                        <span class="text-sm text-[#808080]">COMMAND CENTER ACTIVE</span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm bg-gradient-to-r from-[#FFD700] to-[#2E8B57] px-3 py-1 rounded-full text-[#0A0A0A] font-bold" id="adminEmail">
+                            Loading...
+                        </span>
+                        <button id="logoutBtn" class="btn-tactical">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span class="hidden md:inline">SECURE LOGOUT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== COMMAND CENTER MAIN ========== -->
+    <div class="container mx-auto px-6 py-8">
+        
+        <!-- Header with Battlefield Stats -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-black mb-2">
+                    <span class="bg-gradient-to-r from-[#FFD700] to-[#2E8B57] bg-clip-text text-transparent">
+                        PAYMENT VERIFICATION
+                    </span>
+                </h1>
+                <p class="text-[#808080] flex items-center">
+                    <i class="fas fa-map-marked-alt text-[#FFD700] mr-2"></i>
+                    COMMAND SECTOR • PAYMENT OPERATIONS
+                </p>
+            </div>
+            
+            <!-- Tactical Summary Cards -->
+            <div class="flex space-x-4">
+                <div class="stat-card-hologram">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-clock text-yellow-500 text-2xl"></i>
+                        <div>
+                            <span class="text-xs text-[#808080]">PENDING</span>
+                            <span class="stat-number-glow ml-2" id="pendingCount">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card-hologram">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-calendar-check text-green-500 text-2xl"></i>
+                        <div>
+                            <span class="text-xs text-[#808080]">TODAY</span>
+                            <span class="stat-number-glow ml-2" id="todayCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tactical Operations Tabs -->
+        <div class="flex space-x-1 mb-6">
+            <button class="tab-3d active flex-1 md:flex-none" data-tab="pending">
+                <i class="fas fa-clock mr-2"></i>
+                <span class="hidden md:inline">PENDING VERIFICATION</span>
+                <span class="md:hidden">PENDING</span>
+            </button>
+            <button class="tab-3d flex-1 md:flex-none" data-tab="verified">
+                <i class="fas fa-check-circle mr-2"></i>
+                <span class="hidden md:inline">VERIFIED</span>
+                <span class="md:hidden">DONE</span>
+            </button>
+            <button class="tab-3d flex-1 md:flex-none" data-tab="rejected">
+                <i class="fas fa-times-circle mr-2"></i>
+                <span class="hidden md:inline">REJECTED</span>
+                <span class="md:hidden">FAILED</span>
+            </button>
+        </div>
+
+        <!-- Pending Operations Section -->
+        <div id="pendingSection" class="tab-content">
+            <div class="command-card">
+                <div class="priority-badge">
+                    <i class="fas fa-exclamation-triangle mr-1"></i> ACTIVE MISSIONS
+                </div>
+                <div id="pendingPayments" class="space-y-4 mt-6">
+                    <!-- Populated by JavaScript -->
+                    <div class="text-center py-12">
+                        <div class="relative inline-block">
+                            <div class="w-16 h-16 border-4 border-[#FFD700] border-t-transparent rounded-full animate-spin"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="fas fa-crosshairs text-[#FFD700]"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-500 mt-4">SCANNING PAYMENT NETWORK...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verified Section -->
+        <div id="verifiedSection" class="tab-content hidden">
+            <div class="command-card">
+                <h3 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    VERIFIED TRANSACTIONS
+                </h3>
+                <div id="verifiedPayments" class="space-y-4">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rejected Section -->
+        <div id="rejectedSection" class="tab-content hidden">
+            <div class="command-card">
+                <h3 class="text-xl font-bold text-[#FFD700] mb-4 flex items-center">
+                    <i class="fas fa-times-circle mr-2"></i>
+                    REJECTED TRANSACTIONS
+                </h3>
+                <div id="rejectedPayments" class="space-y-4">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Command Center Status -->
+        <div class="mt-4 text-sm text-[#808080] flex items-center justify-end space-x-2">
+            <i class="fas fa-satellite-dish text-[#FFD700]"></i>
+            <span>REAL-TIME SURVEILLANCE ACTIVE</span>
+            <i class="fas fa-bolt text-[#FFD700] ml-2"></i>
+            <span>LIVE FEED</span>
+        </div>
+    </div>
+
+    <!-- Military Insignia Watermark -->
+    <div class="military-insignia">
+        <i class="fas fa-shield-halved"></i>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="subscription-manager.js"></script>
+
+    <!-- 3D War Background Script -->
+    <script>
+        // Three.js War Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas-3d-war'), alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Soldier Particles (represented by small cubes)
+        const soldierCount = 500;
+        const soldierGeometry = new THREE.BoxGeometry(0.1, 0.2, 0.1);
+        
+        const goldSoldiers = [];
+        const greenSoldiers = [];
+        
+        for(let i = 0; i < soldierCount; i++) {
+            const material = new THREE.MeshBasicMaterial({ 
+                color: i % 2 === 0 ? 0xFFD700 : 0x2E8B57,
+                transparent: true,
+                opacity: 0.3
+            });
+            const soldier = new THREE.Mesh(soldierGeometry, material);
+            
+            soldier.position.x = (Math.random() - 0.5) * 40;
+            soldier.position.y = (Math.random() - 0.5) * 40;
+            soldier.position.z = (Math.random() - 0.5) * 40;
+            
+            soldier.rotation.x = Math.random() * Math.PI;
+            soldier.rotation.y = Math.random() * Math.PI;
+            
+            scene.add(soldier);
+            
+            if (i % 2 === 0) {
+                goldSoldiers.push(soldier);
+            } else {
+                greenSoldiers.push(soldier);
+            }
+        }
+        
+        // Battlefield Smokes (particles)
+        const smokeGeometry = new THREE.BufferGeometry();
+        const smokeCount = 300;
+        const smokePositions = new Float32Array(smokeCount * 3);
+        
+        for(let i = 0; i < smokeCount * 3; i += 3) {
+            smokePositions[i] = (Math.random() - 0.5) * 50;
+            smokePositions[i+1] = (Math.random() - 0.5) * 50;
+            smokePositions[i+2] = (Math.random() - 0.5) * 50;
+        }
+        
+        smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
+        
+        const smokeMaterial = new THREE.PointsMaterial({
+            size: 0.1,
+            color: 0x808080,
+            transparent: true,
+            opacity: 0.2,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const smokeParticles = new THREE.Points(smokeGeometry, smokeMaterial);
+        scene.add(smokeParticles);
+        
+        camera.position.z = 15;
+        camera.position.y = 5;
+        camera.rotation.x = -0.3;
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Animate soldiers
+            goldSoldiers.forEach((soldier, index) => {
+                soldier.rotation.y += 0.01;
+                soldier.position.y += Math.sin(Date.now() * 0.001 + index) * 0.01;
+            });
+            
+            greenSoldiers.forEach((soldier, index) => {
+                soldier.rotation.x += 0.01;
+                soldier.position.x += Math.cos(Date.now() * 0.001 + index) * 0.01;
+            });
+            
+            // Rotate smoke
+            smokeParticles.rotation.y += 0.0005;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Cursor Scope Effect
+        document.addEventListener('mousemove', (e) => {
+            const scope = document.getElementById('cursorScope');
+            scope.style.left = e.clientX + 'px';
+            scope.style.top = e.clientY + 'px';
+        });
+    </script>
+
+    <!-- Admin Panel Script -->
+    <script>
+        // IMPORTANT: APNA EMAIL YAHAN CHANGE KARO
+        const ADMIN_EMAIL = 'your-email@gmail.com'; // 🔴 YEH CHANGE KARO!
+        
+        let currentUser = null;
+        let paymentsListener = null;
+        
+        // Check authentication and admin status
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                showTacticalAlert('AUTHENTICATION REQUIRED', 'Please login to access command center', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 2000);
+                return;
+            }
+            
+            if (user.email !== ADMIN_EMAIL) {
+                showTacticalAlert('ACCESS DENIED', 'This area is restricted to high command only', 'error');
+                setTimeout(() => window.location.href = 'dashboard.html', 2000);
+                return;
+            }
+            
+            // Admin verified
+            currentUser = user;
+            document.getElementById('adminEmail').textContent = user.email;
+            
+            // Load payments
+            setupPaymentsListener();
+            updateStats();
+        });
+        
+        // Setup real-time listener for pending payments
+        function setupPaymentsListener() {
+            if (paymentsListener) {
+                paymentsListener();
+            }
+            
+            paymentsListener = db.collection('paymentRequests')
+                .where('status', '==', 'pending')
+                .orderBy('submittedAt', 'desc')
+                .onSnapshot((snapshot) => {
+                    displayPendingPayments(snapshot);
+                }, (error) => {
+                    console.error('Listener error:', error);
+                    showTacticalAlert('SURVEILLANCE ERROR', 'Failed to scan payment network', 'error');
+                });
+        }
+        
+        // Display pending payments
+        function displayPendingPayments(snapshot) {
+            const container = document.getElementById('pendingPayments');
+            
+            if (snapshot.empty) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="fas fa-shield-halved text-6xl text-[#FFD700] mb-4 opacity-30"></i>
+                        <p class="text-[#808080] text-lg">NO ACTIVE MISSIONS</p>
+                        <p class="text-sm text-[#808080] mt-2">All payments have been processed</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            snapshot.forEach(doc => {
+                const payment = doc.data();
+                const paymentId = doc.id;
+                const submittedDate = new Date(payment.submittedAt);
+                const timeAgo = getTimeAgo(submittedDate);
+                
+                html += `
+                    <div class="command-card hover:border-l-8 transition-all">
+                        <div class="priority-badge">
+                            <i class="fas fa-bolt mr-1"></i> PRIORITY MISSION
+                        </div>
+                        <div class="flex flex-wrap lg:flex-nowrap justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-[#FFD700] to-[#2E8B57] rounded-2xl flex items-center justify-center mr-4">
+                                        <span class="text-[#0A0A0A] text-2xl font-black">${payment.userName?.charAt(0).toUpperCase() || 'U'}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-black text-[#FFD700]">${payment.userName || 'CLASSIFIED'}</h3>
+                                        <p class="text-sm text-[#808080]">${payment.userEmail || 'No communication'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <div>
+                                        <p class="text-xs text-[#808080] uppercase tracking-wider">Mission ID</p>
+                                        <p class="font-mono text-sm font-bold text-[#FFD700]">${payment.transactionId?.substring(0, 10) || 'N/A'}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#808080] uppercase tracking-wider">Operation</p>
+                                        <p class="font-medium flex items-center">
+                                            ${getPaymentMethodIcon(payment.paymentMethod)}
+                                            ${payment.paymentMethod?.toUpperCase() || 'UNKNOWN'}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#808080] uppercase tracking-wider">Amount</p>
+                                        <p class="font-bold text-[#2E8B57] text-xl">₨${payment.amount || 500}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#808080] uppercase tracking-wider">Reported</p>
+                                        <p class="text-sm">${timeAgo}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col md:flex-row gap-2">
+                                <button onclick="verifyPayment('${paymentId}', '${payment.userId}')" 
+                                        class="btn-tactical btn-approve">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>APPROVE</span>
+                                </button>
+                                <button onclick="rejectPayment('${paymentId}')" 
+                                        class="btn-tactical btn-reject">
+                                    <i class="fas fa-times-circle"></i>
+                                    <span>REJECT</span>
+                                </button>
+                                <button onclick="viewIntelligence('${paymentId}')" 
+                                        class="btn-tactical">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${payment.screenshot ? `
+                        <div class="mt-6 pt-6 border-t border-[#FFD700] border-opacity-20">
+                            <p class="text-sm text-[#808080] mb-3 flex items-center">
+                                <i class="fas fa-image text-[#FFD700] mr-2"></i>
+                                INTELLIGENCE PHOTO
+                            </p>
+                            <img src="${payment.screenshot}" alt="Payment proof" class="max-w-xs rounded-xl shadow-2xl border-2 border-[#FFD700] border-opacity-30">
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Get payment method icon
+        function getPaymentMethodIcon(method) {
+            const icons = {
+                'easypaisa': '📱',
+                'jazzcash': '📱',
+                'bank': '🏦',
+                'crypto': '₿'
+            };
+            return icons[method?.toLowerCase()] || '💳';
+        }
+        
+        // Get time ago string
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return `${seconds} SECONDS AGO`;
+            if (seconds < 3600) return `${Math.floor(seconds / 60)} MINUTES AGO`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)} HOURS AGO`;
+            return `${Math.floor(seconds / 86400)} DAYS AGO`;
+        }
+        
+        // Update statistics
+        async function updateStats() {
+            try {
+                const pendingSnapshot = await db.collection('paymentRequests')
+                    .where('status', '==', 'pending')
+                    .get();
+                document.getElementById('pendingCount').textContent = pendingSnapshot.size;
+                
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                const todaySnapshot = await db.collection('paymentRequests')
+                    .where('submittedAt', '>=', today.toISOString())
+                    .get();
+                document.getElementById('todayCount').textContent = todaySnapshot.size;
+                
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+        
+        // Verify payment
+        async function verifyPayment(paymentId, userId) {
+            if (!confirm('⚡ APPROVE THIS PAYMENT MISSION?')) return;
+            
+            try {
+                await db.runTransaction(async (transaction) => {
+                    transaction.update(db.collection('paymentRequests').doc(paymentId), {
+                        status: 'verified',
+                        verifiedAt: new Date().toISOString(),
+                        verifiedBy: currentUser.email
+                    });
+                    
+                    transaction.update(db.collection('users').doc(userId), {
+                        subscription: {
+                            status: 'active',
+                            startDate: new Date().toISOString(),
+                            endDate: new Date(Date.now() + 30*24*60*60*1000).toISOString(),
+                            type: 'premium',
+                            activatedBy: currentUser.email
+                        }
+                    });
+                    
+                    transaction.set(db.collection('notifications').doc(), {
+                        userId: userId,
+                        type: 'premium_activated',
+                        title: '🎖️ PREMIUM ACTIVATED',
+                        message: 'Your elite membership has been approved by command.',
+                        read: false,
+                        date: new Date().toISOString()
+                    });
+                });
+                
+                showTacticalAlert('MISSION COMPLETE', 'Premium access granted', 'success');
+                
+            } catch (error) {
+                console.error('Verification error:', error);
+                showTacticalAlert('MISSION FAILED', error.message, 'error');
+            }
+        }
+        
+        // Reject payment
+        async function rejectPayment(paymentId) {
+            const reason = prompt('Enter rejection reason (required):');
+            if (!reason) return;
+            
+            try {
+                await db.collection('paymentRequests').doc(paymentId).update({
+                    status: 'rejected',
+                    rejectedAt: new Date().toISOString(),
+                    rejectedBy: currentUser.email,
+                    rejectionReason: reason
+                });
+                
+                showTacticalAlert('MISSION TERMINATED', 'Payment rejected', 'warning');
+                
+            } catch (error) {
+                console.error('Error rejecting payment:', error);
+                showTacticalAlert('ERROR', error.message, 'error');
+            }
+        }
+        
+        // View intelligence
+        function viewIntelligence(paymentId) {
+            showTacticalAlert('INTELLIGENCE', 'Detailed mission logs coming soon', 'info');
+        }
+        
+        // Tactical Alert
+        function showTacticalAlert(title, message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-2xl z-50 animate-slideIn`;
+            
+            const colors = {
+                success: { bg: 'rgba(46, 139, 86, 0.9)', border: '#FFD700' },
+                error: { bg: 'rgba(178, 34, 34, 0.9)', border: '#FFD700' },
+                warning: { bg: 'rgba(218, 165, 32, 0.9)', border: '#FFD700' },
+                info: { bg: 'rgba(0, 0, 0, 0.9)', border: '#FFD700' }
+            };
+            
+            alert.style.background = colors[type].bg;
+            alert.style.borderLeft = `4px solid ${colors[type].border}`;
+            alert.style.backdropFilter = 'blur(10px)';
+            alert.style.border = '1px solid rgba(255, 215, 0, 0.3)';
+            
+            alert.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-times-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'} text-2xl text-[#FFD700]"></i>
+                    <div>
+                        <p class="font-black text-[#FFD700]">${title}</p>
+                        <p class="text-sm text-[#E0E0E0] mt-1">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            }, 4000);
+        }
+        
+        // Tab switching
+        document.querySelectorAll('.tab-3d').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-3d').forEach(b => {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const tab = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                document.getElementById(`${tab}Section`).classList.remove('hidden');
+                
+                if (tab === 'verified') loadVerifiedPayments();
+                if (tab === 'rejected') loadRejectedPayments();
+            });
+        });
+        
+        // Load verified payments
+        async function loadVerifiedPayments() {
+            const container = document.getElementById('verifiedPayments');
+            container.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-8 w-8 border-4 border-[#FFD700] border-t-transparent mx-auto"></div><p class="mt-4">DECRYPTING DATA...</p></div>';
+            
+            try {
+                const snapshot = await db.collection('paymentRequests')
+                    .where('status', '==', 'verified')
+                    .orderBy('verifiedAt', 'desc')
+                    .limit(20)
+                    .get();
+                
+                if (snapshot.empty) {
+                    container.innerHTML = '<p class="text-center text-gray-500 py-8">No verified payments</p>';
+                    return;
+                }
+                
+                let html = '';
+                snapshot.forEach(doc => {
+                    const payment = doc.data();
+                    html += `
+                        <div class="command-card">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-black text-[#FFD700]">${payment.userName}</p>
+                                    <p class="text-sm">${payment.userEmail}</p>
+                                    <p class="text-xs text-green-500 mt-1">✓ VERIFIED ${new Date(payment.verifiedAt).toLocaleString()}</p>
+                                </div>
+                                <span class="status-badge-3d status-verified-3d">VERIFIED</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Error loading verified payments:', error);
+                container.innerHTML = '<p class="text-center text-red-600 py-8">ERROR LOADING DATA</p>';
+            }
+        }
+        
+        // Load rejected payments
+        async function loadRejectedPayments() {
+            const container = document.getElementById('rejectedPayments');
+            container.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-8 w-8 border-4 border-[#FFD700] border-t-transparent mx-auto"></div><p class="mt-4">SCANNING DATABASE...</p></div>';
+            
+            try {
+                const snapshot = await db.collection('paymentRequests')
+                    .where('status', '==', 'rejected')
+                    .orderBy('rejectedAt', 'desc')
+                    .limit(20)
+                    .get();
+                
+                if (snapshot.empty) {
+                    container.innerHTML = '<p class="text-center text-gray-500 py-8">No rejected payments</p>';
+                    return;
+                }
+                
+                let html = '';
+                snapshot.forEach(doc => {
+                    const payment = doc.data();
+                    html += `
+                        <div class="command-card">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-black text-[#FFD700]">${payment.userName}</p>
+                                    <p class="text-sm">${payment.userEmail}</p>
+                                    <p class="text-xs text-red-500 mt-1">✗ REJECTED: ${payment.rejectionReason || 'No reason'}</p>
+                                </div>
+                                <span class="status-badge-3d status-rejected-3d">REJECTED</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Error loading rejected payments:', error);
+                container.innerHTML = '<p class="text-center text-red-600 py-8">ERROR LOADING DATA</p>';
+            }
+        }
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            showTacticalAlert('LOGGING OUT', 'Securing command center', 'info');
+            setTimeout(async () => {
+                await auth.signOut();
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

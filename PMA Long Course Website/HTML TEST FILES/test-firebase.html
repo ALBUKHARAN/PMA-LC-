@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test</title>
+    <style>
+        body {
+            background: #0A0A0A;
+            color: #E0E0E0;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .card {
+            background: #1A1A1A;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .success { color: #2E8B57; }
+        .error { color: #B22222; }
+        .pending { color: #DAA520; }
+        pre {
+            background: #000;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        button {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 style="color: #FFD700;">🔧 Firebase Diagnostic Tool</h1>
+        
+        <div id="status">Testing connection...</div>
+        
+        <div style="margin-top: 20px;">
+            <button onclick="runTests()">Run Tests Again</button>
+            <button onclick="window.location.href='register.html'">Go to Register</button>
+        </div>
+        
+        <div id="results" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function addResult(name, status, details = '') {
+            const div = document.createElement('div');
+            div.style.margin = '10px 0';
+            div.style.padding = '10px';
+            div.style.borderLeft = '4px solid ' + (status === '✅' ? '#2E8B57' : status === '❌' ? '#B22222' : '#DAA520');
+            div.style.background = '#000';
+            
+            div.innerHTML = `
+                <strong style="color: ${status === '✅' ? '#2E8B57' : status === '❌' ? '#B22222' : '#DAA520'}">
+                    ${status} ${name}
+                </strong>
+                ${details ? `<pre style="margin-top: 5px; color: #888;">${details}</pre>` : ''}
+            `;
+            
+            document.getElementById('results').appendChild(div);
+        }
+
+        function runTests() {
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+            document.getElementById('status').innerHTML = '🔄 Running tests...';
+
+            setTimeout(() => {
+                // Test 1: Firebase SDK
+                if (typeof firebase !== 'undefined') {
+                    addResult('Firebase SDK', '✅', `Version: ${firebase.SDK_VERSION}`);
+                } else {
+                    addResult('Firebase SDK', '❌', 'Firebase SDK not loaded');
+                }
+
+                // Test 2: Firebase Config
+                if (typeof firebase !== 'undefined') {
+                    try {
+                        const apps = firebase.apps;
+                        if (apps.length > 0) {
+                            addResult('Firebase Config', '✅', `App initialized: ${apps[0].name}`);
+                        } else {
+                            addResult('Firebase Config', '❌', 'No Firebase app initialized');
+                        }
+                    } catch (e) {
+                        addResult('Firebase Config', '❌', e.message);
+                    }
+                }
+
+                // Test 3: Auth
+                if (typeof auth !== 'undefined') {
+                    addResult('Auth Service', '✅', 'Auth is ready');
+                } else {
+                    addResult('Auth Service', '❌', 'Auth not initialized');
+                }
+
+                // Test 4: Firestore
+                if (typeof db !== 'undefined') {
+                    addResult('Firestore Service', '✅', 'Database is ready');
+                } else {
+                    addResult('Firestore Service', '❌', 'Firestore not initialized');
+                }
+
+                // Test 5: Network
+                if (navigator.onLine) {
+                    addResult('Internet Connection', '✅', 'You are online');
+                } else {
+                    addResult('Internet Connection', '❌', 'You are offline');
+                }
+
+                // Test 6: Script Tags
+                const scripts = document.getElementsByTagName('script');
+                let firebaseScripts = 0;
+                for (let script of scripts) {
+                    if (script.src.includes('firebase')) {
+                        firebaseScripts++;
+                    }
+                }
+                if (firebaseScripts >= 3) {
+                    addResult('Script Tags', '✅', `${firebaseScripts} Firebase scripts found`);
+                } else {
+                    addResult('Script Tags', '❌', `Only ${firebaseScripts} Firebase scripts found`);
+                }
+
+                document.getElementById('status').innerHTML = '✅ Tests complete';
+            }, 500);
+        }
+
+        // Auto-run tests on page load
+        window.onload = runTests;
+    </script>
+
+    <!-- Load Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+    
+    <!-- Your config -->
+    <script src="firebase-config.js"></script>
+    <!-- Tumhara saara content -->
+    
+</html>

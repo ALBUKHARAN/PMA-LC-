@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ========== PREMIUM META TAGS ========== -->
+    <title>PMA Long Course | Elite Forces Preparation</title>
+    <meta name="description" content="Experience next-gen military-grade preparation platform for Pakistan Army, PAF, and Navy aspirants">
+    <meta name="keywords" content="PMA, ISSB, PAF, Navy, Pakistan Army, Military Preparation">
+    <meta name="author" content="PMA Long Course">
+    
+    <!-- ========== PREMIUM FONTS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js for 3D Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        /* ========== PREMIUM DESIGN SYSTEM ========== */
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #DAA520;
+            --tertiary-gold: #B8860B;
+            --primary-emerald: #2E8B57;
+            --secondary-emerald: #228B22;
+            --primary-onyx: #0A0A0A;
+            --secondary-onyx: #1A1A1A;
+            --tertiary-onyx: #232323;
+            --text-luxury: #E0E0E0;
+            --text-dim: #808080;
+            
+            /* Gradients */
+            --gradient-gold: linear-gradient(135deg, #FFD700, #DAA520, #B8860B);
+            --gradient-emerald: linear-gradient(135deg, #2E8B57, #228B22, #006400);
+            --gradient-onyx: linear-gradient(145deg, #0A0A0A, #1A1A1A, #232323);
+            --gradient-hologram: linear-gradient(45deg, 
+                rgba(255, 215, 0, 0.3), 
+                rgba(46, 139, 86, 0.3), 
+                rgba(255, 215, 0, 0.3)
+            );
+            
+            /* Shadows */
+            --shadow-gold: 0 20px 40px -10px rgba(255, 215, 0, 0.3);
+            --shadow-emerald: 0 20px 40px -10px rgba(46, 139, 86, 0.3);
+            --shadow-3d: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ========== BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-onyx);
+            color: var(--text-luxury);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* ========== 3D BACKGROUND CANVAS ========== */
+        #canvas-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+       
+
+        /* ========== PREMIUM LOADER ========== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--primary-onyx);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease;
+        }
+
+        .loader-3d {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            transform-style: preserve-3d;
+            animation: rotateLoader 4s infinite linear;
+        }
+
+        .loader-3d div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--primary-gold);
+            border-bottom: 3px solid var(--primary-emerald);
+            border-radius: 50%;
+            animation: pulseLoader 2s infinite alternate;
+        }
+
+        .loader-3d div:nth-child(1) { transform: rotateX(60deg) rotateY(30deg); }
+        .loader-3d div:nth-child(2) { transform: rotateX(-60deg) rotateY(-30deg); animation-delay: 0.5s; }
+
+        @keyframes rotateLoader {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        @keyframes pulseLoader {
+            0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+            100% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* ========== PREMIUM NAVIGATION ========== */
+        .nav-premium {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 2px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .nav-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.1), 
+                transparent
+            );
+            animation: shine 8s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            20% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .logo-3d {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo-3d::after {
+            content: 'PMA';
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: blur(10px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title-gold {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+        }
+
+        .hero-title-white {
+            color: var(--text-luxury);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* ========== 3D BUTTONS ========== */
+        .btn-3d-gold {
+            position: relative;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border: none;
+            border-radius: 50px;
+            color: var(--primary-onyx);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px -5px rgba(255, 215, 0, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1;
+        }
+
+        .btn-3d-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-3d-gold:hover::before {
+            left: 100%;
+        }
+
+        .btn-3d-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -5px #FFD700;
+        }
+
+        .btn-3d-outline {
+            position: relative;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            border-radius: 50px;
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1;
+        }
+
+        .btn-3d-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-3d-outline:hover {
+            color: var(--primary-onyx);
+            border-color: transparent;
+        }
+
+        .btn-3d-outline:hover::before {
+            left: 0;
+        }
+
+        /* ========== 3D ICONS CONTAINER ========== */
+        .icons-3d-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .icon-3d {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.1);
+            animation: float3d 6s infinite alternate;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes float3d {
+            0% { transform: translateZ(0px) translateY(0px) rotate(0deg); }
+            100% { transform: translateZ(50px) translateY(-20px) rotate(10deg); }
+        }
+
+        .icon-3d:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .icon-3d:nth-child(2) { top: 60%; left: 85%; animation-delay: 1s; font-size: 4rem; }
+        .icon-3d:nth-child(3) { top: 70%; left: 15%; animation-delay: 2s; }
+        .icon-3d:nth-child(4) { top: 30%; left: 80%; animation-delay: 3s; font-size: 3.5rem; }
+        .icon-3d:nth-child(5) { top: 80%; left: 40%; animation-delay: 4s; }
+
+        /* ========== FEATURE CARDS - GLASS MORPHISM ========== */
+        .feature-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+        }
+
+        .feature-description {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* ========== STATS CARDS ========== */
+        .stat-card {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.8), rgba(10, 10, 10, 0.9));
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.05), 
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shineStat 3s infinite;
+        }
+
+        @keyframes shineStat {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.1), 
+                rgba(46, 139, 86, 0.1)
+            );
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-premium {
+            background: linear-gradient(145deg, #0A0A0A, #1A1A1A);
+            border-top: 2px solid transparent;
+            border-image: var(--gradient-gold);
+            border-image-slice: 1;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-link {
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-gold);
+            color: var(--primary-onyx);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-onyx);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-emerald));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary-gold), var(--secondary-emerald));
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-section {
+                padding-top: 100px;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+                border-radius: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="canvas-3d"></canvas>
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Premium Loader -->
+    <div id="loader">
+        <div class="loader-3d">
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Premium Navigation -->
+    <nav class="nav-premium">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo with 3D Effect -->
+                <div class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#FFD700] to-[#DAA520] rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-all duration-500">
+                            <span class="text-[#0A0A0A] text-2xl font-black">🇵🇰</span>
+                        </div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-[#FFD700] to-[#2E8B57] rounded-xl blur opacity-30 group-hover:opacity-60 transition"></div>
+                    </div>
+                    <span class="logo-3d">PMA</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-[#E0E0E0] hover:text-[#FFD700] transition relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#FFD700] group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#features" class="text-[#E0E0E0] hover:text-[#FFD700] transition relative group">
+                        Features
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#FFD700] group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#stats" class="text-[#E0E0E0] hover:text-[#FFD700] transition relative group">
+                        Stats
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#FFD700] group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+                
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-[#E0E0E0] hover:text-[#FFD700] transition px-4 py-2">
+                        Login
+                    </a>
+                    <a href="register.html" class="btn-3d-gold">
+                        Register
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3D Floating Icons -->
+    <div class="icons-3d-container">
+        <div class="icon-3d"><i class="fas fa-shield-halved"></i></div>
+        <div class="icon-3d"><i class="fas fa-jet-fighter"></i></div>
+        <div class="icon-3d"><i class="fas fa-medal"></i></div>
+        <div class="icon-3d"><i class="fas fa-flag"></i></div>
+        <div class="icon-3d"><i class="fas fa-trophy"></i></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl">
+                <!-- Premium Badge -->
+                <div class="inline-block mb-6" data-aos="fade-down">
+                    <span class="bg-gradient-to-r from-[#FFD700] to-[#DAA520] text-[#0A0A0A] px-4 py-2 rounded-full text-sm font-bold">
+                        ⚡ ELITE FORCES PREPARATION
+                    </span>
+                </div>
+                
+                <!-- Hero Title with 3D Effect -->
+                <h1 class="hero-title" data-aos="fade-right" data-aos-delay="100">
+                    <span class="hero-title-gold">PMA Long Course</span>
+                    <br>
+                    <span class="hero-title-white">Preparation Platform</span>
+                </h1>
+                
+                <!-- Description -->
+                <p class="hero-description" data-aos="fade-right" data-aos-delay="200">
+                    Your complete preparation platform for PMA, ISSB, PAF, and Navy exams. 
+                    Experience next-gen military-grade training with AI-powered analytics.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="300">
+                    <a href="register.html" class="btn-3d-gold">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </a>
+                    <a href="#features" class="btn-3d-outline">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="zoom-in">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">
+                    <span class="text-[#FFD700]">Why Choose</span>
+                    <span class="text-[#E0E0E0]"> Us</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#FFD700] to-[#2E8B57] mx-auto"></div>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-pen-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Mock Tests</h3>
+                    <p class="feature-description">
+                        Real PMA past papers with detailed solutions and AI-powered performance analysis.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Track Progress</h3>
+                    <p class="feature-description">
+                        Monitor your preparation with XP points, levels, and detailed analytics dashboard.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="feature-title">Leaderboard</h3>
+                    <p class="feature-description">
+                        Compete with thousands of candidates and climb the ranks to become top performer.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Stat 1 -->
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Mock Tests</div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="cta-section" data-aos="zoom-in">
+                <div class="relative z-10 text-center">
+                    <h2 class="text-4xl md:text-5xl font-black text-[#FFD700] mb-4">
+                        Ready to Start Your Journey?
+                    </h2>
+                    <p class="text-xl text-[#E0E0E0] mb-8">
+                        Join thousands of future officers today and begin your transformation.
+                    </p>
+                    <a href="register.html" class="btn-3d-gold text-lg">
+                        <i class="fas fa-crown"></i>
+                        Get Started Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="footer-premium">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div>
+                    <h3 class="text-2xl font-bold text-[#FFD700] mb-4">PMA Long Course</h3>
+                    <p class="text-[#808080] mb-4">
+                        Empowering future officers with cutting-edge preparation tools.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-[#FFD700] font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Features</a></li>
+                        <li><a href="#" class="footer-link">Pricing</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources -->
+                <div>
+                    <h4 class="text-[#FFD700] font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                        <li><a href="#" class="footer-link">FAQs</a></li>
+                        <li><a href="#" class="footer-link">Support</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-[#FFD700] font-bold mb-4">Stay Updated</h4>
+                    <p class="text-[#808080] mb-3">Subscribe for latest updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" 
+                               class="bg-[#232323] text-[#E0E0E0] px-4 py-2 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-[#FFD700]">
+                        <button class="bg-[#FFD700] text-[#0A0A0A] px-4 py-2 rounded-r-lg font-bold hover:bg-[#DAA520] transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center pt-8 border-t border-gray-800">
+                <p class="text-[#808080]">© 2024 PMA Long Course. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- 3D Background Script -->
+    <script>
+        // Three.js 3D Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas-3d'), alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1500;
+        const posArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 30;
+            posArray[i+1] = (Math.random() - 0.5) * 30;
+            posArray[i+2] = (Math.random() - 0.5) * 30;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        
+        // Gold particles
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0xFFD700,
+            transparent: true,
+            opacity: 0.4,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        // Green particles
+        const particlesGeometry2 = new THREE.BufferGeometry();
+        const posArray2 = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i += 3) {
+            posArray2[i] = (Math.random() - 0.5) * 30;
+            posArray2[i+1] = (Math.random() - 0.5) * 30;
+            posArray2[i+2] = (Math.random() - 0.5) * 30;
+        }
+        
+        particlesGeometry2.setAttribute('position', new THREE.BufferAttribute(posArray2, 3));
+        
+        const particlesMaterial2 = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0x2E8B57,
+            transparent: true,
+            opacity: 0.3,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particlesMesh2 = new THREE.Points(particlesGeometry2, particlesMaterial2);
+        scene.add(particlesMesh2);
+        
+        camera.position.z = 8;
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            particlesMesh.rotation.y += 0.0003;
+            particlesMesh.rotation.x += 0.0002;
+            particlesMesh2.rotation.y -= 0.0002;
+            particlesMesh2.rotation.x += 0.0001;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Cursor Glow Effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('cursorGlow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Hide Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const icons = document.querySelectorAll('.icon-3d');
+            icons.forEach((icon, index) => {
+                icon.style.transform = `translateZ(${scrolled * 0.02}px) translateY(${scrolled * 0.02}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

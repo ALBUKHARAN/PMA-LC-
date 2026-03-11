@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags -->
+    <title>Sign In | PMA Long Course</title>
+    <meta name="description" content="Sign in to your PMA Long Course account">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0F;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: #fff;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 215, 0, 0.03) 0%, transparent 30%),
+                radial-gradient(circle at 70% 60%, rgba(0, 255, 0, 0.03) 0%, transparent 30%);
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        /* Logo Section */
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-sub {
+            color: #808080;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(18, 18, 24, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #FFD700;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #808080;
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            background: #14141A;
+            border: 1px solid #2A2A30;
+            border-radius: 0.75rem;
+            color: #fff;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #404040;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #808080;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .password-toggle:hover {
+            color: #FFD700;
+        }
+
+        /* Options Row */
+        .options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+        }
+
+        /* Checkbox */
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox input {
+            display: none;
+        }
+
+        .check-box {
+            width: 1.125rem;
+            height: 1.125rem;
+            background: #14141A;
+            border: 1px solid #2A2A30;
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .checkbox input:checked + .check-box {
+            background: #FFD700;
+            border-color: #FFD700;
+        }
+
+        .check-box i {
+            color: #0A0A0F;
+            font-size: 0.6875rem;
+            opacity: 0;
+        }
+
+        .checkbox input:checked + .check-box i {
+            opacity: 1;
+        }
+
+        .check-label {
+            color: #A0A0A0;
+            font-size: 0.875rem;
+        }
+
+        /* Forgot Link */
+        .forgot-link {
+            color: #808080;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: #FFD700;
+        }
+
+        /* Button */
+        .btn-primary {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border: none;
+            border-radius: 0.75rem;
+            color: #0A0A0F;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Divider */
+        .divider {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+        }
+
+        .divider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #121218;
+            padding: 0 1rem;
+            color: #808080;
+            font-size: 0.8125rem;
+        }
+
+        /* Social Buttons */
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            padding: 0.75rem;
+            background: #14141A;
+            border: 1px solid #2A2A30;
+            border-radius: 0.75rem;
+            color: #E0E0E0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .social-btn:hover {
+            border-color: #FFD700;
+            transform: translateY(-1px);
+        }
+
+        .fa-google { color: #DB4437; }
+        .fa-github { color: #fff; }
+
+        /* Register Link */
+        .register-text {
+            text-align: center;
+            color: #808080;
+            font-size: 0.875rem;
+        }
+
+        .register-link {
+            color: #FFD700;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 0.25rem;
+        }
+
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Demo Box */
+        .demo-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 215, 0, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 0.75rem;
+        }
+
+        .demo-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #FFD700;
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-creds {
+            color: #A0A0A0;
+            font-size: 0.8125rem;
+        }
+
+        .demo-creds strong {
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #606060;
+            font-size: 0.75rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.875rem 1.5rem;
+            background: #1A1A20;
+            border-left: 3px solid #FFD700;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 0.875rem;
+            z-index: 1000;
+            animation: slideIn 0.2s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 1.125rem;
+            height: 1.125rem;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utilities */
+        .text-gold { color: #FFD700; }
+        .text-muted { color: #808080; }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-wrapper">
+            <div class="logo-icon">
+                <span>🇵🇰</span>
+            </div>
+            <h1 class="logo-text">PMA Long Course</h1>
+            <p class="logo-sub">Elite Command Access</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="card">
+            <form id="loginForm">
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        <span class="password-toggle" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="options-row">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="check-box">
+                            <i class="fas fa-check"></i>
+                        </span>
+                        <span class="check-label">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" id="loginBtn" class="btn-primary">
+                    <i class="fas fa-arrow-right-to-bracket"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-text">or continue with</span>
+                </div>
+
+                <!-- Social -->
+                <div class="social-grid">
+                    <button type="button" id="googleLogin" class="social-btn">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </button>
+                    <button type="button" id="githubLogin" class="social-btn">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </button>
+                </div>
+
+                <!-- Register -->
+                <div class="register-text">
+                    Don't have an account?
+                    <a href="register.html" class="register-link">Create account</a>
+                </div>
+
+                <!-- Demo Credentials -->
+                <div class="demo-box">
+                    <div class="demo-title">
+                        <i class="fas fa-circle-info"></i>
+                        <span>Demo Access</span>
+                    </div>
+                    <div class="demo-creds">
+                        <p><strong>Email:</strong> demo@command.com</p>
+                        <p><strong>Password:</strong> demo123</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 PMA Long Course. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+
+    <!-- Login Script -->
+    <script>
+        (function() {
+            // DOM Elements
+            const elements = {
+                loginForm: document.getElementById('loginForm'),
+                loginBtn: document.getElementById('loginBtn'),
+                email: document.getElementById('email'),
+                password: document.getElementById('password'),
+                togglePassword: document.getElementById('togglePassword'),
+                rememberMe: document.getElementById('rememberMe'),
+                googleLogin: document.getElementById('googleLogin'),
+                githubLogin: document.getElementById('githubLogin')
+            };
+
+            // Check Auth State
+            auth.onAuthStateChanged(user => {
+                if (user) window.location.href = 'dashboard.html';
+            });
+
+            // Toggle Password Visibility
+            elements.togglePassword.addEventListener('click', function() {
+                const type = elements.password.type === 'password' ? 'text' : 'password';
+                elements.password.type = type;
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Handle Login
+            elements.loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = elements.email.value.trim();
+                const password = elements.password.value;
+
+                if (!email || !password) {
+                    showToast('Please enter email and password');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showToast('Password must be at least 6 characters');
+                    return;
+                }
+
+                // Loading State
+                elements.loginBtn.disabled = true;
+                elements.loginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
+
+                try {
+                    const userCredential = await auth.signInWithEmailAndPassword(email, password);
+
+                    if (elements.rememberMe.checked) {
+                        localStorage.setItem('rememberedEmail', email);
+                    } else {
+                        localStorage.removeItem('rememberedEmail');
+                    }
+
+                    await db.collection('users').doc(userCredential.user.uid).update({
+                        lastLogin: new Date().toISOString(),
+                        lastActive: new Date().toISOString()
+                    });
+
+                    showToast('Login successful! Redirecting...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+
+                } catch (error) {
+                    let message = 'Invalid email or password';
+                    if (error.code === 'auth/user-not-found') message = 'No account found';
+                    else if (error.code === 'auth/wrong-password') message = 'Incorrect password';
+                    else if (error.code === 'auth/too-many-requests') message = 'Too many attempts';
+                    
+                    showToast(message, 'error');
+                    
+                    elements.loginBtn.disabled = false;
+                    elements.loginBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i><span>Sign In</span>';
+                }
+            });
+
+            // Google Login
+            elements.googleLogin.addEventListener('click', async () => {
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    await auth.signInWithPopup(provider);
+                    window.location.href = 'dashboard.html';
+                } catch (error) {
+                    showToast('Google login failed', 'error');
+                }
+            });
+
+            // GitHub Login
+            elements.githubLogin.addEventListener('click', async () => {
+                try {
+                    const provider = new firebase.auth.GithubAuthProvider();
+                    await auth.signInWithPopup(provider);
+                    window.location.href = 'dashboard.html';
+                } catch (error) {
+                    showToast('GitHub login failed', 'error');
+                }
+            });
+
+            // Toast Notification
+            function showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => toast.remove(), 3000);
+            }
+
+            // Load Remembered Email
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            if (rememberedEmail) {
+                elements.email.value = rememberedEmail;
+                elements.rememberMe.checked = true;
+            }
+        })();
+    </script>
+</body>
+</html>

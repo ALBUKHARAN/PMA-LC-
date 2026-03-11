@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Simple Test</title>
+</head>
+<body>
+    <h1>🔥 Firebase Simple Test</h1>
+    <div id="status"></div>
+
+    <!-- Sirf Firebase App -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    
+    <script>
+        setTimeout(() => {
+            const status = document.getElementById('status');
+            
+            if (typeof firebase !== 'undefined') {
+                status.innerHTML = '<p style="color:green">✅ firebase is defined!</p>';
+                status.innerHTML += '<p>Version: ' + firebase.SDK_VERSION + '</p>';
+            } else {
+                status.innerHTML = '<p style="color:red">❌ firebase is NOT defined!</p>';
+                status.innerHTML += '<p>Network issue ya link wrong hai</p>';
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

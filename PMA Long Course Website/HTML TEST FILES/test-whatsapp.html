@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Payment Tester - PMA Long Course</title>
+    
+    <!-- ========== META TAGS ========== -->
+    <meta name="description" content="Test WhatsApp payment integration">
+    <meta name="author" content="PMA Long Course">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- ========== CSS LIBRARIES ========== -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Prism.js for code highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="mobile.css">
+    
+    <style>
+        /* ========== PROFESSIONAL TESTER STYLES ========== */
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --primary-light: #DCF8C6;
+            --secondary: #075E54;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #3b82f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e6f7e6 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .whatsapp-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            opacity: 0.1;
+        }
+        
+        .whatsapp-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: 
+                radial-gradient(circle at 30% 40%, #25D366 0%, transparent 30%),
+                radial-gradient(circle at 70% 60%, #128C7E 0%, transparent 30%),
+                repeating-linear-gradient(45deg, #25D366 0px, #25D366 2px, transparent 2px, transparent 10px);
+            animation: moveBackground 30s linear infinite;
+            opacity: 0.1;
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+        
+        /* Floating WhatsApp Icons */
+        .floating-wa {
+            position: absolute;
+            font-size: 3rem;
+            color: #25D366;
+            opacity: 0.1;
+            animation: floatWA 15s ease-in-out infinite;
+        }
+        
+        @keyframes floatWA {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(10deg); }
+        }
+        
+        .floating-wa:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-wa:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+        .floating-wa:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 6s; }
+        .floating-wa:nth-child(4) { bottom: 20%; right: 25%; animation-delay: 9s; }
+        
+        /* Main Card */
+        .tester-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            box-shadow: 
+                0 50px 100px -20px rgba(0,0,0,0.3),
+                0 30px 60px -30px var(--primary),
+                inset 0 1px 1px rgba(255,255,255,0.8);
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            overflow: hidden;
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Header */
+        .tester-header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tester-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        /* Status Indicators */
+        .status-badge {
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .status-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .status-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+        
+        /* Test Cards */
+        .test-card {
+            background: linear-gradient(135deg, #ffffff, #fafafa);
+            border: 2px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .test-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .test-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #f0fdf4, #ffffff);
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .code-copy-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* Test Results */
+        .result-item {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            border-left: 4px solid transparent;
+        }
+        
+        .result-item.success {
+            border-left-color: var(--success);
+        }
+        
+        .result-item.error {
+            border-left-color: var(--error);
+        }
+        
+        .result-item.warning {
+            border-left-color: var(--warning);
+        }
+        
+        /* Progress Bar */
+        .test-progress {
+            height: 0.5rem;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .test-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.75rem;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Loading Spinner */
+        .test-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(37, 211, 102, 0.3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Test Log */
+        .test-log {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            height: 200px;
+            overflow-y: auto;
+        }
+        
+        .test-log .log-entry {
+            margin-bottom: 0.25rem;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .test-log .log-time {
+            color: #6b7280;
+            margin-right: 1rem;
+        }
+        
+        .test-log .log-success { color: #10b981; }
+        .test-log .log-error { color: #ef4444; }
+        .test-log .log-info { color: #3b82f6; }
+        .test-log .log-warning { color: #f59e0b; }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- ========== ANIMATED BACKGROUND ========== -->
+    <div class="whatsapp-bg">
+        <div class="floating-wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="floating-wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="floating-wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="floating-wa"><i class="fab fa-whatsapp"></i></div>
+    </div>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container mx-auto max-w-5xl py-8">
+        
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 flex items-center">
+                    <i class="fab fa-whatsapp text-green-600 mr-3 text-4xl"></i>
+                    WhatsApp Payment Tester
+                </h1>
+                <p class="text-gray-600 mt-1">Test and debug your WhatsApp payment integration</p>
+            </div>
+            
+            <!-- Status -->
+            <div id="overallStatus" class="status-badge status-warning">
+                <i class="fas fa-sync-alt fa-spin mr-2"></i>
+                Testing...
+            </div>
+        </div>
+
+        <!-- Main Tester Card -->
+        <div class="tester-card">
+            
+            <!-- Header -->
+            <div class="tester-header p-6 text-white">
+                <div class="flex justify-between items-center relative z-10">
+                    <div>
+                        <h2 class="text-2xl font-bold flex items-center">
+                            <i class="fas fa-vial mr-3"></i>
+                            Test Environment
+                        </h2>
+                        <p class="text-green-100 text-sm mt-1">Version 2.0.0 • Developer Mode</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="runAllTests" class="bg-white text-green-600 px-4 py-2 rounded-lg font-bold hover:bg-green-50 transition">
+                            <i class="fas fa-play mr-2"></i>Run All Tests
+                        </button>
+                        <button id="clearLogs" class="bg-white/20 text-white px-4 py-2 rounded-lg font-bold hover:bg-white/30 transition">
+                            <i class="fas fa-trash-alt mr-2"></i>Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="p-6">
+                
+                <!-- Quick Test Section -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    
+                    <!-- Quick Test Card -->
+                    <div class="test-card" id="quickTestCard" onclick="runQuickTest()">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-bolt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">Quick Test</h3>
+                                    <p class="text-xs text-gray-500">Test with default values</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">Default</span>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>Phone:</span>
+                                <span class="font-mono" id="defaultPhone">03485379389</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>User ID:</span>
+                                <span class="font-mono">test-user-123</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Name:</span>
+                                <span>Test User</span>
+                            </div>
+                        </div>
+                        
+                        <button id="quickTestBtn" class="w-full mt-4 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Test Now
+                        </button>
+                    </div>
+                    
+                    <!-- Custom Test Card -->
+                    <div class="test-card" id="customTestCard">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-sliders-h text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Custom Test</h3>
+                                <p class="text-xs text-gray-500">Test with custom values</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <input type="text" id="customPhone" placeholder="Phone Number" 
+                                   class="w-full p-2 border rounded-lg text-sm" value="03485379389">
+                            <input type="text" id="customUserId" placeholder="User ID" 
+                                   class="w-full p-2 border rounded-lg text-sm" value="test-user-456">
+                            <input type="text" id="customName" placeholder="Name" 
+                                   class="w-full p-2 border rounded-lg text-sm" value="Custom User">
+                            <input type="email" id="customEmail" placeholder="Email" 
+                                   class="w-full p-2 border rounded-lg text-sm" value="test@example.com">
+                        </div>
+                        
+                        <button id="customTestBtn" class="w-full mt-4 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">
+                            <i class="fas fa-vial mr-2"></i>Run Custom Test
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Test Results -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Class Load Test -->
+                    <div class="result-item" id="classTest">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">Class Load Test</span>
+                            <i class="fas fa-spinner fa-spin text-gray-400" id="classTestIcon"></i>
+                        </div>
+                        <div class="text-sm" id="classTestResult">Testing...</div>
+                    </div>
+                    
+                    <!-- Phone Number Test -->
+                    <div class="result-item" id="phoneTest">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">Phone Number Test</span>
+                            <i class="fas fa-spinner fa-spin text-gray-400" id="phoneTestIcon"></i>
+                        </div>
+                        <div class="text-sm" id="phoneTestResult">Testing...</div>
+                    </div>
+                    
+                    <!-- Link Generation Test -->
+                    <div class="result-item" id="linkTest">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">Link Generation</span>
+                            <i class="fas fa-spinner fa-spin text-gray-400" id="linkTestIcon"></i>
+                        </div>
+                        <div class="text-sm" id="linkTestResult">Testing...</div>
+                    </div>
+                </div>
+                
+                <!-- Generated Link Section -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold flex items-center">
+                            <i class="fas fa-link text-green-600 mr-2"></i>
+                            Generated WhatsApp Link
+                        </h4>
+                        <div class="flex space-x-2">
+                            <button onclick="copyToClipboard()" class="text-sm bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-lg transition">
+                                <i class="far fa-copy mr-1"></i>Copy
+                            </button>
+                            <button onclick="openInNewTab()" class="text-sm bg-green-600 text-white hover:bg-green-700 px-3 py-1 rounded-lg transition">
+                                <i class="fas fa-external-link-alt mr-1"></i>Open
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block" id="generatedLink">
+                        <span class="text-gray-400">Click 'Run Test' to generate link...</span>
+                    </div>
+                    
+                    <!-- Link Preview -->
+                    <div class="mt-3 text-xs text-gray-500 flex items-center">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        <span id="linkPreview">No link generated yet</span>
+                    </div>
+                </div>
+                
+                <!-- Test Log -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold flex items-center">
+                            <i class="fas fa-history text-green-600 mr-2"></i>
+                            Test Log
+                        </h4>
+                        <span class="text-xs text-gray-500" id="logCount">0 entries</span>
+                    </div>
+                    
+                    <div class="test-log" id="testLog">
+                        <div class="log-entry">
+                            <span class="log-time">[00:00:00]</span>
+                            <span class="log-info">🔧 Test environment initialized</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[00:00:01]</span>
+                            <span class="log-warning">⚠️ Waiting for user action...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Card -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+            <h3 class="font-bold text-lg mb-4 flex items-center">
+                <i class="fas fa-code text-green-600 mr-2"></i>
+                Integration Code
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- HTML Code -->
+                <div>
+                    <p class="text-sm font-medium mb-2">HTML Integration:</p>
+                    <div class="code-block relative">
+                        <button class="code-copy-btn" onclick="copyCode('html-code')">
+                            <i class="far fa-copy mr-1"></i>Copy
+                        </button>
+                        <pre id="html-code" class="text-xs"><code class="language-html">&lt;!-- Add this to your HTML --&gt;
+&lt;script src="whatsapp-payment.js"&gt;&lt;/script&gt;
+
+&lt;script&gt;
+    const wp = new WhatsAppPayment();
+    const link = wp.getWhatsAppLink(
+        'user-id',
+        'User Name',
+        'user@email.com'
+    );
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <!-- JavaScript Code -->
+                <div>
+                    <p class="text-sm font-medium mb-2">JavaScript Usage:</p>
+                    <div class="code-block relative">
+                        <button class="code-copy-btn" onclick="copyCode('js-code')">
+                            <i class="far fa-copy mr-1"></i>Copy
+                        </button>
+                        <pre id="js-code" class="text-xs"><code class="language-javascript">// Create payment button
+const wp = new WhatsAppPayment();
+
+// Generate link
+const link = wp.getWhatsAppLink(
+    userId,
+    userName,
+    userEmail
+);
+
+// Create payment card
+const card = wp.createPaymentCard(
+    userId,
+    userName,
+    userEmail
+);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="mt-6">
+            <div class="flex justify-between text-xs text-gray-500 mb-1">
+                <span>Test Progress</span>
+                <span id="testProgressText">0%</span>
+            </div>
+            <div class="test-progress">
+                <div class="test-progress-bar" id="testProgressBar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    
+    <!-- WhatsApp Payment Class -->
+    <script src="whatsapp-payment.js"></script>
+    
+    <!-- Prism.js for code highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-html.min.js"></script>
+    
+    <!-- ========== TESTER SCRIPT ========== -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // ========== CONFIGURATION ==========
+            const CONFIG = {
+                defaultPhone: '03485379389',
+                defaultUserId: 'test-user-123',
+                defaultName: 'Test User',
+                defaultEmail: 'test@example.com'
+            };
+            
+            // ========== STATE MANAGEMENT ==========
+            const State = {
+                wp: null,
+                lastLink: null,
+                testResults: {
+                    classLoaded: false,
+                    phoneValid: false,
+                    linkGenerated: false
+                },
+                logs: [],
+                testCount: 0
+            };
+            
+            // ========== UI CONTROLLER ==========
+            const UI = {
+                elements: {},
+                
+                init() {
+                    this.elements = {
+                        classTest: document.getElementById('classTest'),
+                        classTestIcon: document.getElementById('classTestIcon'),
+                        classTestResult: document.getElementById('classTestResult'),
+                        phoneTest: document.getElementById('phoneTest'),
+                        phoneTestIcon: document.getElementById('phoneTestIcon'),
+                        phoneTestResult: document.getElementById('phoneTestResult'),
+                        linkTest: document.getElementById('linkTest'),
+                        linkTestIcon: document.getElementById('linkTestIcon'),
+                        linkTestResult: document.getElementById('linkTestResult'),
+                        generatedLink: document.getElementById('generatedLink'),
+                        linkPreview: document.getElementById('linkPreview'),
+                        testLog: document.getElementById('testLog'),
+                        logCount: document.getElementById('logCount'),
+                        overallStatus: document.getElementById('overallStatus'),
+                        testProgressBar: document.getElementById('testProgressBar'),
+                        testProgressText: document.getElementById('testProgressText')
+                    };
+                },
+                
+                addLog(message, type = 'info') {
+                    const time = new Date().toLocaleTimeString('en-US', { 
+                        hour12: false,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    
+                    const logEntry = document.createElement('div');
+                    logEntry.className = 'log-entry';
+                    logEntry.innerHTML = `
+                        <span class="log-time">[${time}]</span>
+                        <span class="log-${type}">${message}</span>
+                    `;
+                    
+                    this.elements.testLog.appendChild(logEntry);
+                    this.elements.testLog.scrollTop = this.elements.testLog.scrollHeight;
+                    
+                    State.logs.push({ time, message, type });
+                    this.elements.logCount.textContent = `${State.logs.length} entries`;
+                },
+                
+                updateTestResult(testId, success, message) {
+                    const resultElement = document.getElementById(`${testId}Result`);
+                    const iconElement = document.getElementById(`${testId}Icon`);
+                    
+                    if (success) {
+                        resultElement.innerHTML = `<span class="text-green-600">✅ ${message}</span>`;
+                        iconElement.className = 'fas fa-check-circle text-green-500';
+                    } else {
+                        resultElement.innerHTML = `<span class="text-red-600">❌ ${message}</span>`;
+                        iconElement.className = 'fas fa-times-circle text-red-500';
+                    }
+                    
+                    State.testResults[testId] = success;
+                    this.updateProgress();
+                },
+                
+                updateProgress() {
+                    const total = Object.keys(State.testResults).length;
+                    const completed = Object.values(State.testResults).filter(Boolean).length;
+                    const percentage = (completed / total) * 100;
+                    
+                    this.elements.testProgressBar.style.width = `${percentage}%`;
+                    this.elements.testProgressText.textContent = `${Math.round(percentage)}%`;
+                    
+                    if (completed === total) {
+                        this.elements.overallStatus.className = 'status-badge status-success';
+                        this.elements.overallStatus.innerHTML = '<i class="fas fa-check-circle mr-2"></i>All Tests Passed';
+                    } else if (completed > 0) {
+                        this.elements.overallStatus.className = 'status-badge status-warning';
+                        this.elements.overallStatus.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i>Partial Success';
+                    }
+                },
+                
+                updateGeneratedLink(link) {
+                    State.lastLink = link;
+                    
+                    // Format link for display
+                    const displayLink = link.length > 80 ? link.substring(0, 80) + '...' : link;
+                    
+                    this.elements.generatedLink.innerHTML = `
+                        <span class="text-green-400">https://</span><span class="text-yellow-400">wa.me</span><span class="text-blue-400">${link.split('wa.me')[1]}</span>
+                    `;
+                    
+                    this.elements.linkPreview.innerHTML = `
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                        Link generated successfully (${link.length} characters)
+                    `;
+                    
+                    this.addLog(`📎 Link generated: ${link.substring(0, 50)}...`, 'success');
+                }
+            };
+            
+            // ========== TEST FUNCTIONS ==========
+            
+            // Initialize WhatsAppPayment class
+            function initWhatsAppPayment() {
+                try {
+                    UI.addLog('🔄 Initializing WhatsAppPayment class...', 'info');
+                    
+                    State.wp = new WhatsAppPayment();
+                    
+                    // Test 1: Class loaded
+                    UI.updateTestResult('classTest', true, 'WhatsAppPayment class loaded successfully');
+                    UI.addLog('✅ Class initialized successfully', 'success');
+                    
+                    // Test 2: Phone number
+                    const phoneValid = State.wp.phoneNumber && 
+                                      State.wp.phoneNumber.length >= 10 &&
+                                      State.wp.phoneNumber !== '923001234567';
+                    
+                    if (phoneValid) {
+                        UI.updateTestResult('phoneTest', true, `Phone number configured: ${State.wp.phoneNumber}`);
+                        UI.addLog(`📱 Phone number: ${State.wp.phoneNumber}`, 'success');
+                    } else {
+                        UI.updateTestResult('phoneTest', false, 'Phone number not configured properly');
+                        UI.addLog('⚠️ Phone number using default value - UPDATE REQUIRED!', 'warning');
+                    }
+                    
+                    return true;
+                    
+                } catch (error) {
+                    UI.updateTestResult('classTest', false, `Error: ${error.message}`);
+                    UI.addLog(`❌ Class initialization failed: ${error.message}`, 'error');
+                    return false;
+                }
+            }
+            
+            // Run quick test
+            window.runQuickTest = function() {
+                if (!State.wp) {
+                    if (!initWhatsAppPayment()) return;
+                }
+                
+                try {
+                    UI.addLog('🔄 Running quick test...', 'info');
+                    
+                    const link = State.wp.getWhatsAppLink(
+                        CONFIG.defaultUserId,
+                        CONFIG.defaultName,
+                        CONFIG.defaultEmail
+                    );
+                    
+                    // Test 3: Link generation
+                    if (link && link.includes('wa.me')) {
+                        UI.updateTestResult('linkTest', true, 'Link generated successfully');
+                        UI.updateGeneratedLink(link);
+                        UI.addLog('✅ Link generation test passed', 'success');
+                    } else {
+                        throw new Error('Invalid link format');
+                    }
+                    
+                } catch (error) {
+                    UI.updateTestResult('linkTest', false, `Error: ${error.message}`);
+                    UI.addLog(`❌ Link generation failed: ${error.message}`, 'error');
+                }
+            };
+            
+            // Run custom test
+            document.getElementById('customTestBtn').addEventListener('click', function() {
+                if (!State.wp) {
+                    if (!initWhatsAppPayment()) return;
+                }
+                
+                try {
+                    const phone = document.getElementById('customPhone').value;
+                    const userId = document.getElementById('customUserId').value;
+                    const name = document.getElementById('customName').value;
+                    const email = document.getElementById('customEmail').value;
+                    
+                    UI.addLog(`🔄 Running custom test with: ${name} (${email})`, 'info');
+                    
+                    // Override phone number temporarily
+                    const originalPhone = State.wp.phoneNumber;
+                    State.wp.phoneNumber = phone;
+                    
+                    const link = State.wp.getWhatsAppLink(userId, name, email);
+                    
+                    // Restore original phone
+                    State.wp.phoneNumber = originalPhone;
+                    
+                    if (link && link.includes('wa.me')) {
+                        UI.updateTestResult('linkTest', true, 'Custom link generated');
+                        UI.updateGeneratedLink(link);
+                        UI.addLog(`✅ Custom test passed with phone: ${phone}`, 'success');
+                    } else {
+                        throw new Error('Invalid link format');
+                    }
+                    
+                } catch (error) {
+                    UI.updateTestResult('linkTest', false, `Error: ${error.message}`);
+                    UI.addLog(`❌ Custom test failed: ${error.message}`, 'error');
+                }
+            });
+            
+            // Quick test button
+            document.getElementById('quickTestBtn').addEventListener('click', runQuickTest);
+            
+            // Run all tests
+            document.getElementById('runAllTests').addEventListener('click', function() {
+                UI.addLog('🚀 Running all tests...', 'info');
+                
+                if (initWhatsAppPayment()) {
+                    setTimeout(runQuickTest, 500);
+                }
+            });
+            
+            // Clear logs
+            document.getElementById('clearLogs').addEventListener('click', function() {
+                UI.elements.testLog.innerHTML = '';
+                State.logs = [];
+                UI.elements.logCount.textContent = '0 entries';
+                UI.addLog('🧹 Logs cleared', 'info');
+            });
+            
+            // Copy link to clipboard
+            window.copyToClipboard = function() {
+                if (!State.lastLink) {
+                    alert('No link generated yet!');
+                    return;
+                }
+                
+                navigator.clipboard.writeText(State.lastLink).then(() => {
+                    UI.addLog('📋 Link copied to clipboard', 'success');
+                    alert('Link copied to clipboard!');
+                }).catch(() => {
+                    UI.addLog('❌ Failed to copy link', 'error');
+                });
+            };
+            
+            // Open link in new tab
+            window.openInNewTab = function() {
+                if (!State.lastLink) {
+                    alert('No link generated yet!');
+                    return;
+                }
+                
+                window.open(State.lastLink, '_blank');
+                UI.addLog('🔗 Link opened in new tab', 'info');
+            };
+            
+            // Copy code to clipboard
+            window.copyCode = function(elementId) {
+                const code = document.getElementById(elementId).textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    alert('Code copied to clipboard!');
+                });
+            };
+            
+            // ========== INITIALIZATION ==========
+            document.addEventListener('DOMContentLoaded', () => {
+                UI.init();
+                UI.addLog('🔧 Test environment initialized', 'info');
+                UI.addLog('📱 Ready to test WhatsApp payment', 'success');
+                
+                // Auto-run initialization
+                setTimeout(() => {
+                    initWhatsAppPayment();
+                }, 1000);
+            });
+            
+        })();
+    </script>
+    <!-- Tumhara saara content -->
+    
+    <!-- 🔥 FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
